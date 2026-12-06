@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Homie</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF3F0;--paper:#FFF9F6;--ink:#3B2822;--rose:#D8A3A6;--rose2:#E6B8B7;--taupe:#A8948B;--tint:#FDEEF0;--line:#E9D6D2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1C18;--paper:#33231E;--ink:#F6E7E2;--rose:#D8A3A6;--rose2:#B98587;--taupe:#BCA89F;--tint:#3F2B27;--line:#59423C}}
+:root[data-theme="dark"]{--bg:#2A1C18;--paper:#33231E;--ink:#F6E7E2;--rose:#D8A3A6;--rose2:#B98587;--taupe:#BCA89F;--tint:#3F2B27;--line:#59423C}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 1.2px,transparent 1.4px);background-size:22px 22px;color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif}
+.page{max-width:760px;margin:28px auto;padding:34px 30px 38px;background:var(--paper);border:1px solid var(--rose2);border-radius:6px;position:relative;box-shadow:0 2px 0 var(--line)}
+.page:before{content:"";position:absolute;left:0;right:0;top:-1px;height:12px;background:radial-gradient(circle at 10px 0,var(--bg) 8px,transparent 8.5px) 0 0/20px 12px repeat-x;border-bottom:0}
+.page:after{content:"";position:absolute;inset:9px;border:1px dashed var(--rose2);border-radius:4px;pointer-events:none;opacity:.7}
+.page>*{position:relative;z-index:1}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;color:var(--ink)}
+h2{font-size:1.9rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-top:6px}
+h3{font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:26px 0 8px;border-bottom:1px solid var(--rose2);padding-bottom:4px}
+.sc{font-family:'Pinyon Script','Snell Roundhand',cursive;color:var(--rose);font-size:1.7rem;text-align:center;line-height:1.2;margin:2px 0}
+.eyebrow{text-align:center;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--taupe)}
+.div{text-align:center;color:var(--rose);letter-spacing:.7em;margin:14px 0;font-size:.95rem}
+.bow{display:block;margin:0 auto;width:46px;height:28px;color:var(--rose)}
+p{margin:.5em 0}
+ul{padding-left:1.2em;margin:.4em 0}li{margin:.25em 0}li::marker{color:var(--rose)}
+ul.ck,ol.ck{list-style:none;padding-left:0}
+ul.ck li{position:relative;padding-left:30px;cursor:pointer}
+.ck li:before{content:"";position:absolute;left:2px;top:.38em;width:15px;height:15px;border:1.5px solid var(--rose);border-radius:4px;background:var(--paper)}
+.ck li.on:before{background:var(--rose);box-shadow:inset 0 0 0 2px var(--paper)}
+ol{padding-left:1.4em}ol li::marker{color:var(--taupe);font-family:'Cormorant Garamond',serif;font-weight:700}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;border:1px solid var(--rose2);border-radius:6px;overflow:hidden;background:var(--paper)}
+th{background:var(--tint);font:600 .78rem Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-align:left}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.tw{overflow-x:auto}.tw table{min-width:420px}
+blockquote{margin:16px 0;padding:14px 20px;background:var(--tint);border-left:3px solid var(--rose);border-radius:0 8px 8px 0;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;line-height:1.5}
+.card{background:var(--tint);border:1px solid var(--rose2);border-radius:10px;padding:12px 18px;margin:14px 0}
+.card b{font-family:'Cormorant Garamond',serif;letter-spacing:.06em}
+.rule{border:1px solid var(--rose2);border-radius:10px;padding:4px 20px 12px;margin:20px 0;background:var(--paper)}
+.rule h3{border:0;margin:12px 0 4px;color:var(--ink)}
+.rule h3 span{color:var(--rose)}
+.lines{min-height:2.6em;border-bottom:1px solid var(--line);background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);min-height:56px;margin:6px 0 12px;outline:0}
+td[contenteditable]{min-height:36px;outline:0}td[contenteditable]:focus{background:var(--tint)}
+/* cover */
+.cover{text-align:center;padding:60px 26px}.cover h1{font-size:2.6rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;margin:12px 0}
+.cover .sc{font-size:2.6rem}
+/* calendar */
+.cal{table-layout:fixed;text-align:center}
+.cal th{text-align:center;font-size:.68rem;letter-spacing:.1em;padding:8px 2px;background:var(--rose2);color:#3B2822}
+.cal td{height:62px;padding:5px 6px;text-align:left;font:600 1.1rem 'Cormorant Garamond',serif;border-right:1px solid var(--line)}
+.cal td:last-child{border-right:0}.cal td.pre{color:var(--taupe);opacity:.45;background:var(--tint)}.cal td.we{color:var(--rose)}
+.cal td.start{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rose2);margin-bottom:10px}
+.mh h2{font-size:2.5rem;text-align:left;margin:0;letter-spacing:.1em}.mh .y{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--taupe)}
+.nt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.nt div{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.tw table.trk{min-width:780px}.trk th{font-size:.62rem;letter-spacing:0}.trk td{text-align:center;padding:5px 2px;font-size:.8rem}.trk td:first-child{text-align:left;font-size:.85rem;min-width:120px;padding-left:8px}
+.trk td:not(:first-child){cursor:pointer}.trk td.on{background:var(--rose2)}
+.final{text-align:center}
+.final p.big{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.5}
+@media(max-width:560px){.page{margin:14px 8px;padding:28px 16px}.cal td{height:50px;font-size:.95rem;padding:3px}h2{font-size:1.45rem}.mh h2{font-size:1.8rem}.nt{grid-template-columns:1fr}}
+@media print{.tw{overflow:visible}.tw table.trk{min-width:0}body{background:#fff}.page{break-after:page;box-shadow:none;margin:0 auto}}
+html{scroll-behavior:smooth}.page{scroll-margin-top:58px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--rose2);display:flex;gap:2px;overflow-x:auto;justify-content:center;padding:6px 8px}
+nav a{color:var(--ink);text-decoration:none;font:500 .68rem Jost,Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:14px;white-space:nowrap}nav a:hover{background:var(--tint)}
+.btn{font:500 .72rem Jost,Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--tint);color:var(--ink);border:1px solid var(--rose);border-radius:16px;padding:6px 14px;cursor:pointer}.btn:hover{background:var(--rose2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+textarea{width:100%;min-height:64px;display:block}input:focus,textarea:focus{outline:1.5px solid var(--rose)}
+td input{width:100%}.in{width:min(100%,320px);border:0;border-bottom:1px solid var(--rose);border-radius:0;background:transparent;font-style:italic}
+.x{cursor:pointer;color:var(--rose);margin-left:6px;font-weight:500}.dim{color:var(--taupe);font-size:.85rem}
+span[contenteditable]{outline:0;display:inline-block;min-width:60px}span[contenteditable]:empty:before{content:"type here";color:var(--taupe);opacity:.6}
+tr.add td{background:var(--tint)}
+.tl{list-style:none;padding:0}.tl li{display:flex;gap:10px;align-items:center}.tl li::marker{content:""}.tl li.on>span:nth-child(2){text-decoration:line-through;opacity:.6}
+.bx{width:16px;height:16px;border:1.5px solid var(--rose);border-radius:4px;cursor:pointer;flex:none}.on>.bx{background:var(--rose);box-shadow:inset 0 0 0 2px var(--paper)}
+.cal td{cursor:pointer;position:relative}.cal td.done:after{content:"";position:absolute;right:6px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--rose)}.cal td.has:after{content:"";position:absolute;right:6px;top:7px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--rose)}.cal td.today{box-shadow:inset 0 0 0 1.5px var(--taupe)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.stat{background:var(--tint);border:1px solid var(--rose2);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font:600 2rem Cardo,'Cormorant Garamond',serif}.stat span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.bars div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.bars i{flex:0 0 150px}.bars u{flex:1;height:10px;background:var(--tint);border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bars u s{display:block;height:100%;background:var(--rose)}
+.badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}.bd{width:74px;text-align:center;font-size:.7rem;letter-spacing:.1em;color:var(--taupe)}.bd.lock{opacity:.35}.bd svg{width:64px;height:64px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs .btn.on{background:var(--rose);color:#3B2822}
+.aiout{white-space:pre-wrap;background:var(--tint);border:1px solid var(--rose2);border-radius:10px;padding:14px;margin-top:10px}
+.hl button{display:block;width:100%;text-align:left;margin:4px 0}
+@media print{nav,.btn,.row,body::before{display:none}}
+header#hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--rose2)}header nav{position:static;border:0;padding-bottom:2px}.brand{font:1.5rem 'Pinyon Script','TeX Gyre Chorus',cursive;color:var(--rose);padding:0 10px;white-space:nowrap}
+#qt{text-align:center;font:italic 1.02rem Cardo,'Cormorant Garamond',Georgia,serif;padding:2px 14px 7px;color:var(--ink)}.page{scroll-margin-top:118px}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.tag{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:var(--tint);border:1px solid var(--rose2);border-radius:10px;padding:1px 8px;color:var(--taupe)}
+#alertbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;cursor:pointer;text-align:center}
+#stor{background:var(--rose2);color:#3B2822;text-align:center;padding:6px;font-size:.85rem}
+body.locked .pv{display:none}body:not(.locked) .lockcard{display:none}.lockcard{text-align:center}
+.pf-spotting{background:#FDEEF0}.pf-light{background:#F5CFD0}.pf-medium{background:#E6B8B7}.pf-heavy{background:#D8A3A6}.cal td.pred{box-shadow:inset 0 0 0 1.5px var(--rose)}.cal td.pf-heavy,.cal td.pf-medium,.cal td.pf-light{color:#3B2822}
+.pd{display:inline-block;margin:3px 6px 3px 0;font-size:.8rem}
+.vb{columns:2;column-gap:16px;margin-top:16px}@media(max-width:560px){.vb{columns:1}}
+.vc{break-inside:avoid;position:relative;margin:0 0 22px;padding:12px 12px 14px;background:var(--paper);border:1px solid var(--rose2);border-radius:4px;box-shadow:0 3px 0 var(--line);transform:rotate(-1.2deg)}.vc:nth-child(even){transform:rotate(1.1deg)}
+.vc:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:repeating-linear-gradient(90deg,var(--rose2) 0 6px,var(--tint) 6px 12px);opacity:.85;transform:rotate(-2deg)}
+.vc img{width:100%;display:block;border-radius:2px}.vc .cp{font:1.5rem 'Pinyon Script','TeX Gyre Chorus',cursive;color:var(--rose);text-align:center;line-height:1.25;margin-top:8px}
+.vc.c2{background:var(--tint)}.vc.c3{background:var(--rose2)}.vc.c3 .cp{color:#3B2822}.vc.t .cp{font-size:1.9rem;margin:10px 0}
+.vc .ct{text-align:center;margin-top:6px}.vc .x{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}
+details.en{border:1px solid var(--rose2);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--paper)}details.en summary{cursor:pointer;font-weight:500}details.en .tx{white-space:pre-wrap;margin:8px 0}
+.x{border:1px solid var(--rose);border-radius:12px;padding:0 9px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-block}.cal td.fe{border-bottom:3px solid var(--taupe)}.cal td.ov:after{content:"";position:absolute;right:6px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--taupe)}.cal td.pms{background-image:repeating-linear-gradient(135deg,var(--tint) 0 4px,transparent 4px 8px)}.band{max-width:760px;margin:44px auto 0;padding:20px 20px 14px;text-align:center;background:var(--tint);border:1px solid var(--rose2);border-radius:14px;scroll-margin-top:118px}.band .sc{font-size:2.8rem}.band .sub{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px}.band .sub a{font:500 .66rem Jost,Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rose)}@media print{header#hd{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="bow" viewBox="0 0 46 28"><path d="M23 14C17 3 5 1 3 7s6 13 20 7zM23 14c6-11 18-13 20-7s-6 13-20 7z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="23" cy="14" r="3" fill="currentColor"/><path d="M21 17l-6 9M25 17l6 9" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol></svg>
+<header id="hd"><nav id="nav"><span class="brand">Your Homie</span><a href="#vision">Vision</a><a href="#cals">Calendar</a><a href="#c-study">Study</a><a href="#c-personal">Personal</a><a href="#c-others">Others</a></nav><div id="qt"></div></header><div id="stor" hidden></div><div id="alertbar" hidden></div>
+
+<section class="page cover">
+<svg class="bow"><use href="#bow"/></svg>
+<div class="div">✦ ✧ ✦</div>
+<div class="eyebrow">Academic Journal Planner</div>
+<h1>Your<br>Homie</h1>
+<div class="sc">Keep your curiosity</div>
+<div class="div">✧ ✦ ✧</div>
+<p class="eyebrow">December 6, 2026 &nbsp;·&nbsp; Six months of calendars &nbsp;·&nbsp; Through May 2027</p>
+<blockquote>“Keep your curiosity. Build your discipline. Learn to think independently. Never be embarrassed to ask questions.”</blockquote>
+<p class="eyebrow">Contents: Vision Board · Calendars · Study · Personal · Others</p>
+</section>
+<section class="page" id="vision"><div class="eyebrow">Dream it</div><h2>Vision Board</h2><div class="sc">what I am growing into</div><div class="div">✦ ✧ ✦</div>
+<div class="card"><div class="row"><input id="vt" placeholder="Write a vision, or a caption for a photo" style="flex:1 1 220px"><select id="vc"><option value="c1">Cream card</option><option value="c2">Blush card</option><option value="c3">Rose card</option></select><button class="btn" id="vadd">+ Add vision</button></div><div class="row"><label>Add a photo <input type="file" id="vp" accept="image/*"></label></div></div><div id="vb" class="vb"></div></section>
+<div id="cals"></div>
+
+<section class="page" id="more"><div class="eyebrow">The calendar continues</div><div class="row" style="justify-content:space-between"><button class="btn" data-mo="-1">Previous</button><button class="btn" data-mo="1">Next</button></div><div id="mc"></div></section>
+<div class="band" id="c-study"><div class="eyebrow">Learn · Focus · Reflect</div><div class="sc">Study</div><div class="sub"><a href="#p1">Discipline</a><a href="#p2">Rules</a><a href="#p3">Priorities</a><a href="#p4">Workload</a><a href="#p5">Restart</a><a href="#p6">Completion</a><a href="#p7">Challenge</a><a href="#p8">Weekly</a><a href="#p9">Daily</a><a href="#streaks">Streaks</a><a href="#reports">Reports</a><a href="#pomo">Pomodoro</a><a href="#final">Final Lesson</a></div></div>
+
+<section class="page" id="p1">
+<div class="eyebrow">Part One</div><h2>Understanding Discipline</h2><div class="sc">what it truly means</div><div class="div">✦ ✧ ✦</div>
+<h3>1. What is discipline?</h3>
+<p>Discipline is not doing something only when I feel motivated.</p>
+<p>It is learning to do what I have committed to doing, even when my mood changes.</p>
+<p>Three important concepts:</p>
+<table><tr><th>Concept</th><th>Meaning</th></tr><tr><td>Motivation</td><td>I want to study.</td></tr><tr><td>Discipline</td><td>I study because I’ve committed to it.</td></tr><tr><td>Consistency</td><td>I continue studying over time.</td></tr></table>
+<div class="card"><b>My fundamental principle</b><br>Discipline is not about studying for extremely long hours. It is about maintaining a sustainable routine and fulfilling my responsibilities.</div>
+<h3>2. My academic strengths</h3>
+<ul>
+<li><b>Curiosity:</b> I genuinely want to understand things.</li>
+<li><b>Critical thinking:</b> I question explanations rather than blindly accepting them.</li>
+<li><b>Self-awareness:</b> I examine my own thoughts and behaviour.</li>
+<li><b>Persistence:</b> I return to subjects when something remains unresolved.</li>
+<li><b>Independence of thought:</b> I develop my own interpretations.</li>
+<li><b>Desire for improvement:</b> I actively seek ways to improve.</li></ul>
+<h3>3. My areas of improvement</h3>
+<table><tr><th>Area</th><th>What I need to improve</th></tr>
+<tr><td>Consistency</td><td>Maintaining routines after interruptions.</td></tr>
+<tr><td>Time management</td><td>Allocating sufficient time to each subject.</td></tr>
+<tr><td>Organisation</td><td>Managing multiple responsibilities.</td></tr>
+<tr><td>Patience</td><td>Avoiding unnecessary frustration.</td></tr>
+<tr><td>Academic discipline</td><td>Maintaining regular revision and practice.</td></tr>
+<tr><td>Prioritisation</td><td>Protecting my own educational responsibilities.</td></tr>
+<tr><td>Self-evaluation</td><td>Measuring actual learning rather than hours studied.</td></tr></table>
+</section>
+<section class="page" id="p2">
+<div class="eyebrow">Part Two</div><h2>The Seven Rules of Discipline</h2><div class="sc">gentle, firm, sustainable</div><div class="div">✧ ✦ ✧</div>
+<div class="rule"><h3><span>✦</span> Rule 1: Stop negotiating with yourself.</h3>
+<p>When it’s time to study, start studying.</p><p>Avoid repeatedly telling yourself:</p>
+<ul><li>I’ll start after 30 minutes.</li><li>I’ll start after watching one video.</li><li>I’ll start tomorrow.</li><li>I’m not in the mood.</li></ul>
+<blockquote>My new rule: When it’s time to start, start. I can decide whether to continue after 10 minutes.</blockquote></div>
+<div class="rule"><h3><span>✦</span> Rule 2: Establish a minimum daily commitment.</h3>
+<p>I don’t need to study for seven hours every day.</p><p>I need a realistic minimum that I can maintain.</p><p>Example:</p>
+<table data-ed="r2"><tr><th>Subject</th><th>Minimum study time</th></tr><tr><td>English grammar</td><td>20 minutes</td></tr><tr><td>English reading</td><td>15 minutes</td></tr><tr><td>Vocabulary</td><td>10 minutes</td></tr><tr><td>Mathematics</td><td>30 minutes</td></tr><tr><td>Revision</td><td>10 minutes</td></tr></table><button class="btn" data-add="r2">+ Add subject</button>
+<p>These are adjustable starting targets, not compulsory daily hours.</p><p>On busy days, I can reduce the workload rather than abandon my routine.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 3: Stop collecting resources and start using them.</h3>
+<p>Before searching for another book, course or learning resource, ask:</p>
+<blockquote>“Have I properly used the resources I already have?”</blockquote>
+<p>Complete what I’ve started before constantly looking for something new.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 4: Maintain an academic progress journal.</h3>
+<p>Every evening, record:</p>
+<ol><li>What did I study today?</li><li>What did I understand?</li><li>What mistakes did I make?</li><li>What needs revision?</li><li>What will I study tomorrow?</li></ol>
+<p>Always record actual progress, not imaginary achievements.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 5: Practise doing things even when they’re boring.</h3>
+<p>Learning isn’t always exciting.</p><p>Sometimes I need to:</p>
+<ul><li>Revise familiar concepts.</li><li>Solve repetitive mathematics questions.</li><li>Correct grammatical mistakes.</li><li>Practise previously learned vocabulary.</li><li>Review difficult topics.</li></ul>
+<p>Repetition is an essential part of learning.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 6: Evaluate yourself, don’t punish yourself.</h3>
+<p>Missing a study session doesn’t mean I’ve ruined my routine.</p><p>If I miss a day, I resume with the next available session.</p><p>I don’t need to compensate by exhausting myself the following day.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 7: Conduct a weekly review.</h3>
+<p>Every Sunday, spend approximately 20 minutes evaluating the week.</p><p>Ask:</p>
+<ul class="ck"><li>What did I complete?</li><li>What did I postpone?</li><li>What did I struggle with?</li><li>Which mistakes appeared repeatedly?</li><li>What should I change next week?</li></ul>
+<p>The objective is to make the next week better, not perfect.</p></div>
+</section>
+<section class="page" id="p3">
+<div class="eyebrow">Part Three</div><h2>My Academic Priorities</h2><div class="sc">time by importance</div><div class="div">✦ ✧ ✦</div>
+<p>I need to distribute my time according to importance.</p>
+<table data-ed="pri"><tr><th>Priority</th><th>Responsibility</th></tr><tr><td>1</td><td>My own assignments</td></tr><tr><td>2</td><td>Mathematics practice</td></tr><tr><td>3</td><td>Science studies</td></tr><tr><td>4</td><td>English improvement</td></tr><tr><td>5</td><td>Helping my sister, within reasonable limits</td></tr></table><button class="btn" data-add="pri">+ Add priority</button>
+<h3>A temporary study schedule</h3>
+<table data-ed="sch"><tr><th>Activity</th><th>Suggested duration</th></tr><tr><td>Assignments</td><td>90 minutes</td></tr><tr><td>Mathematics</td><td>25 minutes</td></tr><tr><td>Science</td><td>25 minutes</td></tr><tr><td>English</td><td>20 minutes</td></tr><tr><td>Revision</td><td>10 minutes</td></tr></table><button class="btn" data-add="sch">+ Add activity</button>
+<p>This is an example, not a rigid timetable.</p>
+<p>I can divide the sessions throughout the day and adjust them according to my assignment workload.</p>
+<div class="card">My studies should continue progressing even when assignments occupy most of my time.</div>
+</section>
+<section class="page" id="p4">
+<div class="eyebrow">Part Four</div><h2>Managing My Assignment Workload</h2><div class="sc">responsible, not overburdened</div><div class="div">✧ ✦ ✧</div>
+<p>I currently have my own assignments as well as my older sister’s assignments to manage.</p>
+<p>Helping her is a responsibility I’ve voluntarily taken on, but I must also protect my education.</p>
+<h3>How I can help my sister without doing everything myself</h3>
+<ol class="ck" style="list-style:decimal;padding-left:1.4em"><li>Explain the assignment requirements.</li><li>Help her understand the questions.</li><li>Show her how to organise her answers.</li><li>Encourage her to attempt whatever she can.</li><li>Review her work and explain mistakes.</li></ol>
+<p>Helping someone learn and completing all their academic work are two different things.</p>
+<blockquote>Important reminder: Being responsible doesn’t mean doing everything myself. My education matters just as much as hers.</blockquote>
+</section>
+<section class="page" id="p5">
+<div class="eyebrow">Part Five</div><h2>The Restart Protocol</h2><div class="sc">recovering momentum</div><div class="div">✦ ✧ ✦</div>
+<p><i>This is particularly important for me.</i></p>
+<p>I previously maintained a study routine for more than a month.</p>
+<p>However, after taking a break, I struggled to return to my routine.</p>
+<div class="card">My problem isn’t necessarily maintaining momentum. I need to develop the ability to recover momentum.</div>
+<div class="rule"><h3><span>✦</span> Rule 1: Never compensate for missed days.</h3><p>If I miss mathematics today, I don’t need to double tomorrow’s workload.</p><p>I simply resume my normal schedule.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 2: The 10-minute starting technique.</h3><p>Whenever I don’t feel like studying:</p>
+<ol><li>Open my textbook.</li><li>Select one small exercise.</li><li>Set a 10-minute timer.</li><li>Work without switching activities.</li><li>After 10 minutes, decide whether to continue.</li></ol><p>My only initial responsibility is to begin.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 3: Don’t wait for the perfect opportunity.</h3><p>I don’t need to wait for:</p><ul><li>Monday.</li><li>The first day of a month.</li><li>A new timetable.</li><li>A sudden burst of motivation.</li></ul><p>I can restart with the next available study session.</p></div>
+<div class="rule"><h3><span>✦</span> Rule 4: Protect my minimum routine.</h3><p>Even when assignments occupy most of my time, I should try to maintain some contact with mathematics, science and English.</p><p>Small amounts of consistent practice matter.</p></div>
+<blockquote>Remember: I don’t need to recover my entire lost routine in one day.</blockquote>
+</section>
+<section class="page" id="p6">
+<div class="eyebrow">Part Six</div><h2>The Completion Boundary</h2><div class="sc">knowing when it is enough</div><div class="div">✧ ✦ ✧</div>
+<p>One observation from our discussion was that I sometimes feel there’s always something left to complete, even after following a realistic timetable.</p>
+<p>I need to learn to recognise completed work.</p>
+<p>Divide daily responsibilities into three categories:</p>
+<table><tr><th>Category</th><th>Meaning</th></tr><tr><td>MUST DO</td><td>Essential responsibilities for today.</td></tr><tr><td>SHOULD DO</td><td>Important tasks that can be postponed if necessary.</td></tr><tr><td>COULD DO</td><td>Additional work if time and energy permit.</td></tr></table>
+<p>Once my essential tasks are completed, I should acknowledge that I’ve fulfilled my responsibilities for the day.</p>
+<p>I don’t have to turn every unfinished optional task into a personal failure.</p>
+<h3>My completion rule</h3>
+<blockquote>I will not measure my entire academic progress by what remains unfinished. I will also acknowledge what I’ve accomplished.</blockquote>
+</section>
+<section class="page" id="p7">
+<div class="eyebrow">Part Seven</div><h2>My 30-Day Discipline Challenge</h2><div class="sc">a sustainable routine</div><div class="div">✦ ✧ ✦</div>
+<p>For the next 30 days, I will concentrate on establishing a sustainable routine.</p>
+<table><tr><th>Task</th><th>Requirement</th></tr><tr><td>Wake-up routine</td><td>Maintain a reasonably consistent time.</td></tr><tr><td>Mathematics</td><td>Practise regularly.</td></tr><tr><td>English</td><td>Grammar and reading.</td></tr><tr><td>Science</td><td>Regular study.</td></tr><tr><td>Revision</td><td>Review previously studied material.</td></tr><tr><td>Progress journal</td><td>Record actual progress.</td></tr></table>
+<h3>Three conditions</h3>
+<ol><li>No compensating for missed sessions by exhausting myself the next day.</li><li>No constantly changing my timetable.</li><li>No pretending passive watching is equivalent to active practice.</li></ol>
+<p>At the end of 30 days, I will evaluate what worked and what needs adjustment.</p>
+<h3>Challenge tracker (tap to mark)</h3>
+<div id="trkbox"></div>
+</section>
+<section class="page" id="p8">
+<div class="eyebrow">Part Eight</div><h2>My Weekly Evaluation</h2><div class="sc">every Sunday</div><div class="div">✧ ✦ ✧</div>
+<p>Every Sunday, complete this review.</p>
+<div id="wk"></div>
+<blockquote>I will evaluate my progress honestly without unnecessarily criticising myself.</blockquote>
+</section>
+<section class="page" id="p9">
+<div class="eyebrow">Part Nine</div><h2>My Daily Progress Record</h2><div class="sc">today, on paper</div><div class="div">✦ ✧ ✦</div>
+<div id="dy"></div>
+</section>
+<section class="page" id="streaks"><div class="eyebrow">Keeping the thread</div><h2>My Streaks</h2><div class="sc">ordinary progress, every day</div><div class="div">✦ ✧ ✦</div><div id="sk"></div></section>
+<section class="page" id="reports"><div class="eyebrow">Looking back</div><h2>Progress Reports</h2><div class="sc">honest and kind</div><div class="div">✧ ✦ ✧</div>
+<div class="tabs"><button class="btn on" data-rep="part">Partway</button><button class="btn" data-rep="t30">30-Day</button><button class="btn" data-rep="mon">Monthly</button><button class="btn" data-rep="yr">Yearly</button></div>
+<div class="row" id="rmw" hidden><label>Month <input type="month" id="rm"></label></div><div id="rout"></div></section>
+<section class="page" id="pomo"><div class="eyebrow">Focus</div><h2>Pomodoro &amp; Study Time</h2><div class="sc">one focused session at a time</div><div class="div">✧ ✦ ✧</div>
+<div class="tabs" style="justify-content:center"><button class="btn on" data-pmode="pomo">Pomodoro</button><button class="btn" data-pmode="stop">Stopwatch</button></div>
+<div style="text-align:center"><svg viewBox="0 0 200 200" width="230" height="230" style="max-width:100%"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--line)" stroke-width="10"/><circle id="pring" cx="100" cy="100" r="88" fill="none" style="stroke:var(--rose)" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/><text id="pclock" x="100" y="108" text-anchor="middle" font-size="40" style="fill:var(--ink);font-family:Cardo,'Cormorant Garamond',serif;font-weight:700">25:00</text><text id="pstate" x="100" y="136" text-anchor="middle" font-size="11" letter-spacing="2" style="fill:var(--taupe)">FOCUS</text></svg></div>
+<div class="row" style="justify-content:center"><select id="psub"></select><input id="nps" placeholder="Add a subject"><button class="btn" id="apsub">+ Add</button></div>
+<div class="row" id="pset" style="justify-content:center"><label>Focus <input type="number" id="pf" min="1" max="180" value="25" style="width:64px"> min</label><label>Break <input type="number" id="pb" min="1" max="60" value="5" style="width:64px"> min</label><label>Long break <input type="number" id="pl" min="1" max="90" value="15" style="width:64px"> min</label></div>
+<div class="row" style="justify-content:center"><button class="btn" id="pstart">Start</button><button class="btn" id="ppause">Pause</button><button class="btn" id="preset">Reset</button><button class="btn" id="pfin">Finish and save</button></div>
+<p class="dim" style="text-align:center" id="pmsg">The timer runs while this page is open. Finish and save adds your focused minutes to your study time.</p>
+<h3>Log your study time</h3><p class="dim">Forgot to start the timer? Add the time here.</p>
+<div class="card"><div class="row"><label>Date <input type="date" id="ldt"></label><select id="lsub"></select><label>Minutes <input type="number" id="lmin" min="1" max="1440" style="width:90px"></label><button class="btn" id="plog">+ Log study time</button></div></div>
+<h3>My study analysis</h3><div class="tabs"><button class="btn on" data-prange="7">Last 7 days</button><button class="btn" data-prange="30">Last 30 days</button></div><div id="sstat"></div><div id="schart" style="overflow-x:auto"></div><div id="sdonut"></div><ul id="ssum"></ul>
+<h3>Recent sessions</h3><div id="slist"></div></section>
+
+<section class="page final" id="final">
+<svg class="bow"><use href="#bow"/></svg>
+<h2>Final Lesson from Sensei</h2><div class="div">✦ ✧ ✦</div>
+<p class="big">Don’t fall in love with the idea of being intelligent.<br>Fall in love with the process of becoming knowledgeable.</p>
+<p>I would rather see you master one chapter properly than claim to have completed ten.</p>
+<p>I would rather see you write one excellent paragraph than memorise fifty advanced words.</p>
+<p>I would rather see you make consistent, ordinary progress than chase extraordinary results for three days and abandon everything afterwards.</p>
+<p>You don’t need to become an extraordinary student overnight.</p>
+<p>Make mistakes. Get things wrong. Struggle with difficult concepts. Ask questions.</p>
+<p>But keep learning.</p>
+<div class="div">✧ ✦ ✧</div>
+<div class="eyebrow">My Personal Academic Motto</div>
+<div class="sc" style="font-size:2rem;margin:10px 0">“Keep your curiosity. Build your discipline. Learn to think independently. Never be embarrassed to ask questions.”</div>
+<p>My objective isn’t to spend my entire life catching up with my responsibilities. It’s to build a life in which I can fulfil them without constantly feeling behind.</p>
+<p>And finally:</p>
+<blockquote>Your education is yours. Make yourself proud.</blockquote>
+</section>
+<div class="band" id="c-personal"><div class="eyebrow">Private pages (PIN)</div><div class="sc">Personal</div><div class="sub"><a href="#period">Period</a><a href="#journal">Journal</a><a href="#meds">Medicine</a><a href="#p10">My Rules</a></div></div>
+
+<section class="page" id="period"><div class="eyebrow">Private</div><h2>Period Tracker</h2><div class="sc">know your cycle</div><div class="div">✧ ✦ ✧</div><div class="lockcard card"><b>Private page</b><p>Enter your PIN to open this page.</p><div class="row" style="justify-content:center"><input type="password" inputmode="numeric" maxlength="6" class="pin" placeholder="PIN"><button class="btn unl">Unlock</button></div><p class="dim perr"></p></div><div class="pv"><div class="row"><button class="btn lk">Lock now</button></div>
+<div class="card"><div class="row"><label>Start date <input type="date" id="ps"></label><label>End date <input type="date" id="pe"></label></div><div class="row"><input id="pn" placeholder="Note (optional)" style="flex:1 1 200px"><button class="btn" id="padd">+ Log period</button></div></div>
+<h3>Analysis</h3><div id="pan"></div><h3>Period calendar</h3><div class="row"><button class="btn" data-pm="-1">Previous</button><button class="btn" data-pm="1">Next</button></div><div id="pcal"></div><h3>Logged periods</h3><div id="plist"></div>
+<p class="dim">This is a pattern summary only, not medical advice. Please see a doctor if your cycle changes suddenly or you are worried.</p></div></section>
+<section class="page" id="journal"><div class="eyebrow">Private</div><h2>Journal</h2><div class="sc">whatever I felt</div><div class="div">✦ ✧ ✦</div><div class="lockcard card"><b>Private page</b><p>Enter your PIN to open this page.</p><div class="row" style="justify-content:center"><input type="password" inputmode="numeric" maxlength="6" class="pin" placeholder="PIN"><button class="btn unl">Unlock</button></div><p class="dim perr"></p></div><div class="pv"><div class="row"><button class="btn lk">Lock now</button></div>
+<div class="card"><div class="row"><label>Date <input type="date" id="jd"></label><select id="jf"></select><select id="jm"><option value="">Mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Low</option><option>Rough</option></select></div><input id="jt" placeholder="Title (optional)" style="width:100%"><textarea id="jx" style="min-height:160px;margin-top:8px" placeholder="Write whatever you feel..."></textarea><div class="row"><button class="btn" id="jsave">Save entry</button><button class="btn" id="jcancel" hidden>Cancel edit</button></div><div class="row"><input id="jnf" placeholder="New folder"><button class="btn" id="jaf">+ Folder</button></div></div>
+<h3>Open an entry</h3><div class="row"><label>By date <input type="date" id="jsd"></label><select id="jff"></select><button class="btn" id="jrf">− Remove folder</button></div><div id="jl"></div></div></section>
+<section class="page" id="meds"><div class="eyebrow">Private</div><h2>Medicine</h2><div class="sc">on time, every time</div><div class="div">✧ ✦ ✧</div><div class="lockcard card"><b>Private page</b><p>Enter your PIN to open this page.</p><div class="row" style="justify-content:center"><input type="password" inputmode="numeric" maxlength="6" class="pin" placeholder="PIN"><button class="btn unl">Unlock</button></div><p class="dim perr"></p></div><div class="pv"><div class="row"><button class="btn lk">Lock now</button></div>
+<div class="card"><div class="row"><input id="mn" placeholder="Medicine name"><input id="md" placeholder="Dose, e.g. 1 tablet"><input id="mt" placeholder="Times, e.g. 08:00, 20:00"></div><div class="row"><label>Start <input type="date" id="ms"></label><label>End (optional) <input type="date" id="me"></label></div><input id="mx" placeholder="Prescription or doctor notes" style="width:100%"><div class="row"><label>Prescription photo <input type="file" id="mp" accept="image/*"></label><button class="btn" id="madd">+ Add medicine</button></div></div>
+<h3>Today</h3><div id="mtd"></div><div class="row"><button class="btn" id="mics">Download reminders</button><button class="btn" id="malert">Enable alerts</button></div><h3>My medicines</h3><div id="mlist"></div>
+<h3>Search any date</h3><div class="row"><input type="date" id="msd"></div><div id="mres"></div><h3>Analysis</h3><div id="man"></div></div></section>
+<section class="page" id="p10">
+<div class="eyebrow">Part Ten</div><h2>My Personal Rules</h2><div class="sc">principles to remember</div><div class="div">✧ ✦ ✧</div>
+<p>I will remember these principles:</p>
+<ol>
+<li>I don’t need to feel motivated every day.</li><li>I will begin before negotiating with myself.</li><li>I will prioritise active learning over passive consumption.</li><li>I will practise what I learn.</li><li>I will revise regularly.</li><li>I will not constantly search for new resources.</li><li>I will not sacrifice my education unnecessarily.</li><li>I will help others without neglecting myself.</li><li>I will not punish myself for taking breaks.</li><li>I will restart without waiting for the perfect opportunity.</li><li>I will recognise my accomplishments.</li><li>I will maintain a sustainable routine.</li><li>I will measure learning through understanding and application, not merely hours.</li><li>I will allow myself sufficient rest.</li></ol>
+</section>
+<div class="band" id="c-others"><div class="eyebrow">Plan · Search · Backup</div><div class="sc">Others</div><div class="sub"><a href="#todo">To-Do</a><a href="#history">History</a></div></div>
+
+<section class="page" id="todo"><div class="eyebrow">Plan the day</div><h2>To-Do</h2><div class="sc">gentle and organised</div><div class="div">✦ ✧ ✦</div>
+<div class="card"><div class="row"><input id="tt" placeholder="New task" style="flex:1 1 200px"><select id="tc"></select><input type="date" id="tdt"></div>
+<div class="row"><select id="tk"><option value="any">Any time</option><option value="all">All day</option><option value="start">Start time only</option><option value="range">Start and end time</option></select><input type="time" id="ts" hidden><input type="time" id="te" hidden><button class="btn" id="tadd">+ Add task</button><button class="btn" id="tcancel" hidden>Cancel edit</button></div>
+<div class="row"><input id="tnc" placeholder="Add your own category"><button class="btn" id="tac">+ Category</button></div></div>
+<div class="row"><select id="tf"><option value="today">Today</option><option value="all">All dates</option></select><select id="tfc"></select><button class="btn" id="trc">− Remove category</button><button class="btn" id="tics">Download reminders</button><button class="btn" id="talert">Enable alerts</button></div><div id="tl"></div></section>
+<section class="page" id="history"><div class="eyebrow">Past records</div><h2>History &amp; Search</h2><div class="sc">find any day</div><div class="div">✦ ✧ ✦</div>
+<div class="row"><label>Search a date <input type="date" id="hs"></label></div><div id="hres"></div>
+<h3>All saved days</h3><div id="hl" class="hl"></div><h3>All saved weeks</h3><div id="hw" class="hl"></div>
+<h3>Backup</h3><p class="dim" id="usage"></p><p class="dim">Your entries are saved in this browser on this device. Export a backup to keep a copy or move it to another device.</p>
+<div class="row"><button class="btn" id="exp">Export backup</button><button class="btn" id="imp">Import backup</button><input type="file" id="impf" accept=".json" hidden></div></section>
+<script>(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var K="jp.v1",S={},tm;
+function norm(){S=S&&typeof S=="object"?S:{};["trk","ed","days","weeks","notes","taken","rm"].forEach(function(k){S[k]=S[k]||{}});["trkTasks","subs","refl","wq","todo","cats","per","jn","jf","meds","vb","rmT","rmS","rmQ","rmW","study"].forEach(function(k){S[k]=S[k]||[]});S.start=S.start||"2026-12-06"}
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){S={}}norm();
+function save(now){clearTimeout(tm);var f=function(){try{localStorage.setItem(K,JSON.stringify(S));var sb=document.getElementById("stor");if(sb)sb.hidden=true}catch(e){var sb2=document.getElementById("stor");if(sb2){sb2.hidden=false;sb2.textContent="Storage is full or blocked, so recent changes may not be saved. Export a backup and remove some photos."}}};if(now)f();else tm=setTimeout(f,250)}
+function p2(n){return(n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function pd(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+function ad(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function df(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function fmt(s){return pd(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var TODAY=iso(new Date());
+var DS=["Mathematics","Science","English","Assignments","Revision"],DQ=["What did I learn today?","What was difficult?","What mistakes did I make?","What needs revision?","What is tomorrow’s priority?"],WQ=["What did I accomplish this week?","Which subjects did I practise?","What did I learn?","What mistakes did I make?","What did I postpone?","What distracted me?","What should I improve next week?"],DT=["Wake-up routine","Mathematics","English","Science","Revision","Progress journal"];
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],BG=[7,14,30,60,100,200,365];
+function subjects(){return DS.filter(function(n){return S.rmS.indexOf(n)<0}).concat(S.subs)}function qs(){return DQ.filter(function(n){return S.rmQ.indexOf(n)<0}).concat(S.refl)}function ws(){return WQ.filter(function(n){return S.rmW.indexOf(n)<0}).concat(S.wq)}function tasks(){return DT.filter(function(n){return S.rmT.indexOf(n)<0}).concat(S.trkTasks)}
+function isFull(d){var x=S.days[d];return !!x&&(x.done===true||(x.done===undefined&&x.must.length>0&&x.must.every(function(m){return m.d})))}
+function dayW(d){return S.days[d]||(S.days[d]={rows:{},must:[],should:[],could:[],refl:{},stmt:""})}
+function streaks(){var cur=0,best=0,run=0,ks=Object.keys(S.days).sort(),d,tot=0;
+ if(ks.length)for(d=ks[0];d<=TODAY;d=ad(d,1)){if(isFull(d)){tot++;run++;if(run>best)best=run}else run=0}
+ d=isFull(TODAY)?TODAY:ad(TODAY,-1);while(isFull(d)){cur++;d=ad(d,-1)}
+ return{cur:cur,best:best,tot:tot}}
+var MS=["Another day kept. Small, steady steps are how a routine is built.","You showed up again. That is discipline, not motivation.","Ordinary progress, repeated, becomes something extraordinary.","Your essential tasks are done. You are allowed to rest.","One more day of proof that you can rely on yourself.","Quietly consistent. Exactly the student you set out to be.","You began before negotiating. That is the whole skill.","One chapter mastered at a time. Keep going.","Curiosity plus consistency. Your education is yours.","Sustainable beats spectacular. Well done."];
+var MI={1:"A streak begins with a single day. Welcome to it.",7:"Seven days. A full week of keeping your word to yourself.",14:"Two weeks. The routine is starting to feel like yours.",30:"Thirty days. You built a sustainable routine. Be proud.",60:"Sixty days. This is no longer an experiment; it is who you are becoming.",100:"One hundred days of showing up. Remarkable.",200:"Two hundred days. Patience and persistence, proven.",365:"A full year. Your education is yours, and you have made yourself proud."};
+function enc(n){return MI[n]||MS[n%MS.length]}
+var PAUSE="A paused streak is not a failure. Resume with your next available session; there is no need to compensate.";
+/* editable lists */
+function edAll(){$$("table[data-ed]").forEach(function(t){var k=t.getAttribute("data-ed"),nrm=0;$$("tr.add",t).forEach(function(r){r.remove()});
+ $$("tr",t).forEach(function(r){if(!r.querySelector("td"))return;var cs=r.cells,key=k+"|"+cs[0].textContent.trim(),old=r.querySelector(".xo");if(old)old.remove();r.hidden=!!S.rm[key];if(r.hidden){nrm++;return}var sp=document.createElement("span");sp.className="x xo";sp.textContent="− remove";sp.setAttribute("data-xo",key);cs[cs.length-1].appendChild(sp)});
+ (S.ed[k]||[]).forEach(function(r,i){var tr=document.createElement("tr");tr.className="add";tr.setAttribute("data-i",i);tr.innerHTML="<td><span contenteditable>"+esc(r[0])+"</span></td><td><span contenteditable>"+esc(r[1])+"</span><span class='x'>− remove</span></td>";t.tBodies[0].appendChild(tr)});
+ var rb=document.querySelector("button[data-xr='"+k+"']");if(!rb){rb=document.createElement("button");rb.className="btn";rb.setAttribute("data-xr",k);rb.textContent="Restore removed rows";t.nextElementSibling.after(rb)}rb.hidden=!nrm})}
+/* tracker */
+function drawTrk(){var h='<div class="row"><label>Challenge start date <input type="date" id="tst" value="'+S.start+'"></label></div><div class="tw"><table class="trk"><tr><th>Task</th>';
+ for(var i=0;i<30;i++)h+='<th title="'+fmt(ad(S.start,i))+'">'+(i+1)+'</th>';h+="</tr>";
+ tasks().forEach(function(n,r){h+="<tr><td>"+esc(n)+" <span class='x' data-rt='"+r+"'>− remove</span>"+"</td>";for(var i=0;i<30;i++)h+="<td data-t='"+r+"' data-i='"+i+"' class='"+(S.trk[n]&&S.trk[n][i]?"on":"")+"'></td>";h+="</tr>"});
+ $("#trkbox").innerHTML=h+'</table></div><div class="row"><input id="ntask" placeholder="Add your own task"><button class="btn" id="atask">+ Add task</button></div><p class="dim">Hover a day number to see its date. When day 30 is done, open Reports for your 30-day report.</p>'}
+/* daily */
+var cur=TODAY;
+function drawDay(){var x=S.days[cur]||{rows:{},must:[],should:[],could:[],refl:{},stmt:""},h='<div class="row"><button class="btn" data-dn="-1">Previous</button><input type="date" id="dd" value="'+cur+'"><button class="btn" data-dn="1">Next</button><button class="btn" data-dn="0">Today</button><button class="btn" data-dd="'+cur+'">Clear this day</button></div><p><b>Date:</b> '+fmt(cur)+'</p><div class="card"><ul class="tl"><li class="'+(isFull(cur)?'on':'')+'"><span class="bx" data-done="'+cur+'"></span><span><b>I completed everything today</b></span></li></ul></div><div class="tw"><table><tr><th>Subject / Activity</th><th>Planned</th><th>Completed</th></tr>';
+ subjects().forEach(function(s,i){var r=x.rows[s]||["",""];h+='<tr><td>'+esc(s)+ ' <span class="x" data-rs="'+i+'">− remove</span>' +'</td><td><input data-r="'+i+'" data-c="0" value="'+esc(r[0])+'"></td><td><input data-r="'+i+'" data-c="1" value="'+esc(r[1])+'"></td></tr>'});
+ h+='</table></div><div class="row"><input id="nsub" placeholder="Add your own subject or activity"><button class="btn" id="asub">+ Add</button></div>';
+ [["must","MUST DO","Essential responsibilities for today."],["should","SHOULD DO","Important tasks that can be postponed if necessary."],["could","COULD DO","Additional work if time and energy permit."]].forEach(function(c){h+='<h3>'+c[1]+'</h3><p class="dim">'+c[2]+'</p><ul class="tl">';x[c[0]].forEach(function(m,i){h+='<li class="'+(m.d?'on':'')+'"><span class="bx" data-tg="'+c[0]+'" data-i="'+i+'"></span><span>'+esc(m.t)+'</span><span class="x" data-rm="'+c[0]+'" data-i="'+i+'">− remove</span></li>'});h+='</ul><div class="row"><input data-nl="'+c[0]+'" placeholder="Add a task"><button class="btn" data-al="'+c[0]+'">+ Add</button></div>'});
+ h+='<div class="card" id="dmsg"></div><h3>Evening reflection</h3>';
+ qs().forEach(function(q,i){h+='<p><b>'+(i+1)+'. '+esc(q)+'</b>'+ ' <span class="x" data-rq="'+i+'">− remove</span>' +'</p><textarea data-q="'+esc(q)+'">'+esc(x.refl[q]||"")+'</textarea>'});
+ h+='<div class="row"><input id="nq" placeholder="Add your own reflection question"><button class="btn" id="aq">+ Add</button></div><h3>My daily statement</h3><blockquote>“Today, I made progress because <input id="stmt" class="in" value="'+esc(x.stmt)+'">.”</blockquote>';
+ $("#dy").innerHTML=h;msg()}
+function msg(){var n=0,d=cur,t;if(isFull(cur)){while(isFull(d)){n++;d=ad(d,-1)}t="Streak: "+n+" day"+(n>1?"s":"")+". "+enc(n)+" — Your Homie"}else t="When your work for this day is done, tick “I completed everything today”. That tick is what counts toward your streak.";var e=$("#dmsg");if(e)e.textContent=t}
+/* weekly */
+var cw=ad(TODAY,-pd(TODAY).getDay());
+function drawWk(){var x=S.weeks[cw]||{},c=0,i,h='<div class="row"><button class="btn" data-wn="-1">Previous week</button><input type="date" id="wd" value="'+cw+'"><button class="btn" data-wn="1">Next week</button><button class="btn" data-wn="0">This week</button></div><p><b>Week:</b> '+fmt(cw)+' to '+fmt(ad(cw,6))+'</p>';
+ for(i=0;i<7;i++)if(isFull(ad(cw,i)))c++;h+='<p class="dim">Days with all essential tasks done this week: '+c+' of 7.</p><div class="tw"><table><tr><th style="width:42%">Question</th><th>My answer</th></tr>';
+ ws().forEach(function(q,i){h+='<tr><td>'+esc(q)+ ' <span class="x" data-rw="'+i+'">− remove</span>' +'</td><td><textarea data-w="'+esc(q)+'">'+esc(x[q]||"")+'</textarea></td></tr>'});
+ $("#wk").innerHTML=h+'</table></div><div class="row"><input id="nwq" placeholder="Add your own question"><button class="btn" id="awq">+ Add</button></div>'}
+/* calendar */
+function cal(y,m){var f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t="<tr>"+DN.map(function(d){return"<th>"+d+"</th>"}).join("")+"</tr><tr>",c=0,i;
+ for(i=0;i<f;i++){t+="<td class='pre'></td>";c++}
+ for(var d=1;d<=n;d++){var s=y+"-"+p2(m+1)+"-"+p2(d),cl=(c%7==0||c%7==6)?"we":"";if(s<"2026-12-06")cl="pre";else if(s=="2026-12-06")cl+=" start";if(isFull(s))cl+=" done";else if(S.days[s])cl+=" has";if(s==TODAY)cl+=" today";t+="<td class='"+cl+"' data-d='"+s+"'>"+d+"</td>";c++;if(c%7==0&&d<n)t+="</tr><tr>"}
+ while(c%7){t+="<td class='pre'></td>";c++}
+ var k=y+"-"+p2(m+1);return"<table class='cal'>"+t+"</tr></table><div class='nt'><div>Notes<div class='lines' contenteditable data-n='"+k+":n'></div></div><div>Milestones<div class='lines' contenteditable data-n='"+k+":m'></div></div></div>"}
+var mo=[2027,5];
+function drawCals(){var h="",i;for(i=0;i<6;i++){var y=i?2027:2026,m=i?i-1:11;h+="<section class='page'><div class='eyebrow'>"+(i==0?"Starting December 6, 2026":"Month "+(i+1)+" of 6")+"</div><div class='mh'><h2>"+MN[m]+"</h2><span class='y'>"+y+"</span></div><div class='div'>✦ ✧ ✦</div>"+cal(y,m)+"</section>"}
+ $("#cals").innerHTML=h;$("#mc").innerHTML="<div class='mh'><h2>"+MN[mo[1]]+"</h2><span class='y'>"+mo[0]+"</span></div><div class='div'>✦ ✧ ✦</div>"+cal(mo[0],mo[1]);
+ $$(".lines[data-n]").forEach(function(e){e.textContent=S.notes[e.getAttribute("data-n")]||""})}
+/* streaks */
+function drawStreaks(){var s=streaks(),h='<div class="card"><ul class="tl"><li class="'+(isFull(TODAY)?'on':'')+'"><span class="bx" data-done="'+TODAY+'"></span><span><b>I completed everything today</b></span></li></ul></div><div id="glance"></div><div class="stats"><div class="stat"><b>'+s.cur+'</b><span>Current streak</span></div><div class="stat"><b>'+s.best+'</b><span>Best streak</span></div><div class="stat"><b>'+s.tot+'</b><span>Days completed</span></div></div>';
+ h+='<blockquote>'+esc(s.cur?enc(s.cur):(s.tot?PAUSE:"Finish your work, then tick the box above. Your first streak day is waiting."))+'<br><small>— Your Homie</small></blockquote><div class="badges">';
+ BG.forEach(function(n){var ok=s.best>=n;h+='<div class="bd'+(ok?'':' lock')+'"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#D8A3A6" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="30" cy="30" r="21" fill="'+(ok?'#E6B8B7':'none')+'" stroke="#A8948B" stroke-width="1.5"/><text x="30" y="36" text-anchor="middle" font-family="Cardo,serif" font-size="'+(n>99?15:18)+'" font-weight="700" fill="#3B2822">'+n+'</text></svg>'+n+' days</div>'});
+ $("#sk").innerHTML=h+'</div><p class="dim" style="text-align:center">A day counts when you tick “I completed everything today”. Each badge unlocks when your best streak reaches it.</p>'}
+/* stats and reports */
+function stats(f,to){var e=to>TODAY?TODAY:to,n=Math.max(0,df(f,e)+1),o={from:f,to:e,n:n,logged:0,full:0,subj:{},best:0,refl:0,stmt:0,trk:{},weeks:0,must:0,mustDone:0},run=0,sl=subjects(),d,k;
+ sl.forEach(function(s){o.subj[s]=0});
+ for(d=f;d<=e;d=ad(d,1)){var x=S.days[d];if(x){o.logged++;sl.forEach(function(s){var r=x.rows[s];if(r&&r[1]&&r[1].trim())o.subj[s]++});for(var q in x.refl)if(x.refl[q]&&x.refl[q].trim())o.refl++;if(x.stmt&&x.stmt.trim())o.stmt++;x.must.forEach(function(m){o.must++;if(m.d)o.mustDone++})}
+  if(isFull(d)){o.full++;run++;if(run>o.best)o.best=run}else run=0}
+ for(k in S.weeks)if(k>=f&&k<=e&&Object.keys(S.weeks[k]).some(function(q){return S.weeks[k][q]&&S.weeks[k][q].trim()}))o.weeks++;
+ tasks().forEach(function(t){var c=0,m=0;for(var i=0;i<30;i++){var dd=ad(S.start,i);if(dd>=f&&dd<=e){m++;if(S.trk[t]&&S.trk[t][i])c++}}if(m)o.trk[t]=[c,m]});
+ return o}
+function pc(a,b){return b?Math.round(100*a/b):0}
+function summ(o){if(!o.n)return["There are no days to report on yet. Your report will fill in as you log days."];var L=[],ks=Object.keys(o.trk),sk=Object.keys(o.subj),p=pc(o.full,o.n);
+ L.push("You logged "+o.logged+" of "+o.n+" days and ticked completion on "+o.full+" of them ("+p+"%).");
+ if(ks.length){var s=ks.slice().sort(function(a,b){return o.trk[b][0]/o.trk[b][1]-o.trk[a][0]/o.trk[a][1]}),a=s[0],z=s[s.length-1];L.push("Strongest challenge task: "+a+" ("+o.trk[a][0]+" of "+o.trk[a][1]+" days). Needs the most attention: "+z+" ("+o.trk[z][0]+" of "+o.trk[z][1]+" days).")}
+ if(o.logged&&sk.length){var t=sk.slice().sort(function(a,b){return o.subj[b]-o.subj[a]});L.push("Most practised subject: "+t[0]+" ("+o.subj[t[0]]+" days). Least practised: "+t[t.length-1]+" ("+o.subj[t[t.length-1]]+" days).")}
+ L.push("Longest streak in this period: "+o.best+" day"+(o.best==1?"":"s")+".");
+ L.push(o.refl?"You wrote "+o.refl+" reflection answer"+(o.refl>1?"s":"")+" and completed "+o.weeks+" weekly review"+(o.weeks==1?"":"s")+".":"Try the evening reflection: it turns hours into understanding.");
+ L.push(p>=80?"Excellent, steady work. This is what a sustainable routine looks like.":p>=50?"A solid foundation. Protect your minimum routine and keep going.":"Every restart counts. Resume with your next session; there is no need to compensate.");return L}
+var rt="part";
+function range(){var s=S.start;if(rt=="mon"){var m=$("#rm").value||TODAY.slice(0,7);return[m+"-01",iso(new Date(+m.slice(0,4),+m.slice(5),0))]}return[s,rt=="yr"?ad(s,364):ad(s,29)]}
+function prompt_(o){var rf=[],d,q;for(d=o.from;d<=o.to&&rf.length<40;d=ad(d,1)){var x=S.days[d];if(x)for(q in x.refl)if(x.refl[q]&&x.refl[q].trim())rf.push(d+" | "+q+": "+x.refl[q].slice(0,200))}
+ return"You are Your Homie, a warm, honest academic coach reviewing a student’s progress journal. The student’s principles: discipline over motivation, a sustainable routine, never compensating for missed days, restarting without waiting for a perfect moment, measuring understanding rather than hours, and not punishing themselves. Write a clear report with no emojis: 1) what went well, 2) patterns and struggles, 3) mistakes or topics needing revision drawn from the reflections, 4) three concrete suggestions for the next period, 5) a short encouraging close.\n\nPeriod: "+o.from+" to "+o.to+"\nSTATS (JSON): "+JSON.stringify(o)+"\nREFLECTIONS:\n"+(rf.join("\n")||"(none written)")}
+var lastO=null;
+function drawRep(){var r=range(),o=stats(r[0],r[1]),T={part:"Partway report",t30:"30-day report",mon:"Monthly report",yr:"Yearly report"},lock=(rt=="t30"&&TODAY<r[1])||(rt=="yr"&&TODAY<r[1]&&streaks().best<365),h="<h3>"+T[rt]+": "+fmt(r[0])+" to "+fmt(r[1])+"</h3>";lastO=o;
+ if(lock)h+='<div class="card">The full report unlocks after '+(rt=="t30"?"day 30 of your challenge":"a full year (365 days)")+' ('+fmt(r[1])+'). Here is your progress so far.</div>';
+ h+='<div class="stats"><div class="stat"><b>'+o.logged+'</b><span>Days logged</span></div><div class="stat"><b>'+o.full+'</b><span>Days completed</span></div><div class="stat"><b>'+pc(o.full,o.n)+'%</b><span>Completion</span></div><div class="stat"><b>'+o.best+'</b><span>Longest streak</span></div></div>';
+ var bars=function(t,m,den){var k=Object.keys(m);return k.length?"<h3>"+t+"</h3><div class='bars'>"+k.map(function(n){var a=den?m[n][0]:m[n],b=den?m[n][1]:o.n;return"<div><i>"+esc(n)+"</i><u><s style='width:"+pc(a,b)+"%'></s></u>"+a+" / "+b+"</div>"}).join("")+"</div>":""};
+ h+=bars("Challenge tasks",o.trk,1)+bars("Subjects practised",o.subj,0)+"<h3>Summary</h3><ul>"+summ(o).map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul>";
+ h+='<h3>AI analysis</h3><p class="dim">Claude reads your numbers and reflections and writes a personal analysis.</p><div class="row"><button class="btn" id="aibtn">Analyse with AI</button><button class="btn" id="cpbtn">Copy analysis prompt</button></div><div id="aiout" class="aiout" hidden></div>';
+ $("#rout").innerHTML=h;$("#rmw").hidden=rt!="mon"}
+function cap(n){try{return window.claude&&claude.use?claude.use(n).catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
+function runAI(){var out=$("#aiout");out.hidden=false;out.textContent="Thinking...";cap("sample").then(function(sm){if(!sm){out.textContent="AI analysis works when this page is opened inside Claude. On your own website, tap Copy analysis prompt and paste it into Claude to get the same analysis.";return}return sm(prompt_(lastO),{modelTier:"default",onText:function(r){out.textContent=r.text}}).then(function(r){out.textContent=r.text})}).catch(function(e){out.textContent="The AI analysis could not run just now. You can still use Copy analysis prompt and paste it into Claude."})}
+function copyP(){var p=prompt_(lastO),out=$("#aiout");out.hidden=false;var ok=function(){out.textContent="Analysis prompt copied. Paste it into Claude."},no=function(){out.textContent=p};try{navigator.clipboard.writeText(p).then(ok,no)}catch(e){no()}}
+/* history */
+function dayHTML(d){var x=S.days[d],i=df(S.start,d),h="<div class='card'><b>"+fmt(d)+"</b> "+(isFull(d)?"· streak day completed":"")+"<br>",any=false;
+ if(i>=0&&i<30){var tk=tasks().filter(function(n){return S.trk[n]&&S.trk[n][i]});if(tk.length){any=true;h+="Challenge day "+(i+1)+" ticks: "+esc(tk.join(", "))+"<br>"}}
+ if(x){any=true;subjects().forEach(function(s){var r=x.rows[s];if(r&&(r[0]||r[1]))h+="<b>"+esc(s)+":</b> planned "+esc(r[0]||"-")+", completed "+esc(r[1]||"-")+"<br>"});
+  [["must","MUST DO"],["should","SHOULD DO"],["could","COULD DO"]].forEach(function(c){if(x[c[0]].length)h+="<b>"+c[1]+":</b> "+x[c[0]].map(function(m){return esc(m.t)+(m.d?" (done)":"")}).join("; ")+"<br>"});
+  for(var q in x.refl)if(x.refl[q]&&x.refl[q].trim())h+="<b>"+esc(q)+"</b> "+esc(x.refl[q])+"<br>";if(x.stmt)h+="<i>Today, I made progress because "+esc(x.stmt)+".</i><br>"}
+ if(!any)h+="No record for this date.";return h+(x?"<button class='btn' data-open='"+d+"'>Open in Daily Record</button> <button class='btn' data-dd='"+d+"'>Delete this record</button>":"")+"</div>"}
+function drawHist(){var ks=Object.keys(S.days).sort().reverse(),wk=Object.keys(S.weeks).sort().reverse();
+ $("#hl").innerHTML=ks.length?ks.map(function(d){return"<button class='btn' data-open='"+d+"'>"+fmt(d)+(isFull(d)?" · completed":"")+"</button>"}).join(""):"<p class='dim'>No days saved yet.</p>";
+ $("#hw").innerHTML=wk.length?wk.map(function(w){return"<button class='btn' data-wo='"+w+"'>Week of "+fmt(w)+"</button>"}).join(""):"<p class='dim'>No weekly reviews saved yet.</p>"}
+function refresh(){drawStreaks();drawCals();drawHist()}
+function drawAll(){drawNew();edAll();drawTrk();drawDay();drawWk();drawCals();drawStreaks();drawRep();drawHist()}
+function goDay(d){cur=d;drawDay();$("#p9").scrollIntoView()}
+/* events */
+document.addEventListener("click",function(e){var t=e.target,a,g=function(n){return t.getAttribute&&t.getAttribute(n)},v=function(s){var el=$(s);var r=el.value.trim();el.value="";return r};
+ if(!t.closest)return;
+ if((a=t.closest(".ck li"))&&a.parentNode.classList.contains("ck")){a.classList.toggle("on");return}
+ if((a=t.closest("td[data-d]"))&&!a.classList.contains("pre")){goDay(a.getAttribute("data-d"));return}
+ var k;
+ if((k=g("data-add"))){(S.ed[k]=S.ed[k]||[]).push(["",""]);edAll();save();var sp=$$("table[data-ed='"+k+"'] tr.add:last-child span[contenteditable]");if(sp[0])sp[0].focus();return}
+ if(t.classList.contains("x")&&(a=t.closest("tr.add"))){S.ed[a.closest("table").getAttribute("data-ed")].splice(+a.getAttribute("data-i"),1);edAll();save();return}
+ if(t.tagName=="TD"&&g("data-t")!==null){var n=tasks()[+g("data-t")],i=+g("data-i");S.trk[n]=S.trk[n]||{};if(S.trk[n][i])delete S.trk[n][i];else S.trk[n][i]=1;t.classList.toggle("on");save();return}
+ if(t.id=="atask"){var nm=v("#ntask");if(nm&&tasks().indexOf(nm)<0){S.trkTasks.push(nm);save();drawTrk()}return}
+ if(g("data-rt")!==null){var rn=tasks()[+g("data-rt")],ci=S.trkTasks.indexOf(rn);if(ci>=0)S.trkTasks.splice(ci,1);else S.rmT.push(rn);delete S.trk[rn];save();drawTrk();return}
+ if(g("data-dn")!==null){var z=+g("data-dn");cur=z?ad(cur,z):TODAY;drawDay();return}
+ if(t.id=="asub"){var s=v("#nsub");if(s&&subjects().indexOf(s)<0){S.subs.push(s);save();drawDay()}return}
+ if(g("data-rs")!==null){var sn=subjects()[+g("data-rs")],si=S.subs.indexOf(sn);if(si>=0)S.subs.splice(si,1);else S.rmS.push(sn);save();drawDay();return}
+ if(g("data-tg")){var m=dayW(cur)[g("data-tg")][+g("data-i")];m.d=!m.d;save();drawDay();refresh();return}
+ if(g("data-rm")){dayW(cur)[g("data-rm")].splice(+g("data-i"),1);save();drawDay();refresh();return}
+ if((k=g("data-al"))){var inp=$("input[data-nl='"+k+"']"),tx=inp.value.trim();if(tx){dayW(cur)[k].push({t:tx,d:false});save();drawDay();refresh()}return}
+ if(t.id=="aq"){var q=v("#nq");if(q&&qs().indexOf(q)<0){S.refl.push(q);save();drawDay()}return}
+ if(g("data-rq")!==null){var qn=qs()[+g("data-rq")],qi=S.refl.indexOf(qn);if(qi>=0)S.refl.splice(qi,1);else S.rmQ.push(qn);save();drawDay();return}
+ if(g("data-wn")!==null){var w=+g("data-wn");cw=w?ad(cw,7*w):ad(TODAY,-pd(TODAY).getDay());drawWk();return}
+ if(t.id=="awq"){var wq=v("#nwq");if(wq&&ws().indexOf(wq)<0){S.wq.push(wq);save();drawWk()}return}
+ if(g("data-rw")!==null){var wn=ws()[+g("data-rw")],wi=S.wq.indexOf(wn);if(wi>=0)S.wq.splice(wi,1);else S.rmW.push(wn);save();drawWk();return}
+ if(g("data-mo")){mo[1]+=+g("data-mo");if(mo[1]>11){mo[1]=0;mo[0]++}if(mo[1]<0){mo[1]=11;mo[0]--}if(mo[0]<2027||(mo[0]==2027&&mo[1]<5)){mo=[2027,5]}drawCals();return}
+ if(g("data-rep")){rt=g("data-rep");$$(".tabs .btn").forEach(function(b){b.classList.toggle("on",b===t)});drawRep();return}
+ if(t.id=="aibtn"){runAI();return}if(t.id=="cpbtn"){copyP();return}
+ if(g("data-open")){goDay(g("data-open"));return}
+ if(g("data-wo")){cw=g("data-wo");drawWk();$("#p8").scrollIntoView();return}
+ if(t.id=="exp"){var data=JSON.stringify(S,null,1),nm2="your-homie-backup-"+TODAY+".json",bl=new Blob([data],{type:"application/json"});cap("downloads").then(function(dl){if(dl)return dl.save({filename:nm2,data:bl});var l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download=nm2;l.click()}).catch(function(){});return}
+ if(t.id=="imp"){$("#impf").click();return}
+});
+document.addEventListener("input",function(e){var t=e.target,g=function(n){return t.getAttribute(n)},a;
+ if(t.matches&&t.matches("tr.add span[contenteditable]")){a=t.closest("tr");var sp=$$("span[contenteditable]",a);S.ed[a.closest("table").getAttribute("data-ed")][+a.getAttribute("data-i")]=[sp[0].textContent,sp[1].textContent];save();return}
+ if(g("data-n")!==null&&g("data-n")){S.notes[g("data-n")]=t.textContent;save();return}
+ if(g("data-r")!==null&&g("data-r")!==undefined&&t.tagName=="INPUT"){var s=subjects()[+g("data-r")],x=dayW(cur);x.rows[s]=x.rows[s]||["",""];x.rows[s][+g("data-c")]=t.value;save();return}
+ if(g("data-q")!==null&&t.tagName=="TEXTAREA"){dayW(cur).refl[g("data-q")]=t.value;save();return}
+ if(t.id=="stmt"){dayW(cur).stmt=t.value;save();return}
+ if(g("data-w")!==null&&t.tagName=="TEXTAREA"){(S.weeks[cw]=S.weeks[cw]||{})[g("data-w")]=t.value;save();drawHist();return}
+});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.id=="tst"&&t.value){S.start=t.value;save();drawTrk();drawRep()}
+ if(t.id=="dd"&&t.value){cur=t.value;drawDay()}
+ if(t.id=="wd"&&t.value){cw=ad(t.value,-pd(t.value).getDay());drawWk()}
+ if(t.id=="rm"){drawRep()}
+ if(t.id=="hs"){$("#hres").innerHTML=t.value?dayHTML(t.value):""}
+ if(t.id=="impf"&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||typeof o!="object"||!o.days)throw 0;S=o;norm();save(true);drawAll()}catch(x){}};r.readAsText(t.files[0]);t.value=""}
+});
+/* ===== Your Homie additions ===== */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function hsh(s){var x=5381,i;for(i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))>>>0;return x}
+var PINH=2117885338,unl=false;try{unl=sessionStorage.getItem("jp.u")=="1"}catch(e){}
+function setLock(){document.body.classList.toggle("locked",!unl)}
+function stat(v,l){return'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'}
+var Q=["Begin before you negotiate.","Small and steady beats big and brief.","You do not need to feel ready. You need to start.","Ten minutes is a real beginning.","Curiosity is a kind of courage.","Rest is part of the work.","Mistakes are how understanding gets built.","One chapter, properly learned.","Be gentle with yourself and keep going.","Ordinary progress, repeated, becomes extraordinary.","A missed day is not a ruined routine.","Restart with the next session. That is enough.","Ask the question. Someone else is wondering too.","Your education is yours.","Measure what you understand, not how long you sat.","Do the boring part. It is where the learning lives.","Finish what you started before chasing something new.","You are allowed to be a work in progress.","Today’s effort is tomorrow’s ease.","Think for yourself, then check your thinking.","Discipline is a promise you keep to yourself.","Start where you are with what you have.","Progress, not perfection.","You can help others without losing yourself.","Enough is a real place. You can arrive there today.","Keep the streak, but never fear the pause.","A calm mind learns faster.","Write it down; it becomes real.","Questions are the doorway to knowing.","You have done hard things before.","Be proud of the quiet days too.","Show up, even in a small way.","Slow is still moving.","Your pace is allowed to be your own.","Rest, then return.","Do one thing well.","The best time to restart is the next hour.","Good habits are built from ordinary Tuesdays.","Be curious about your own mind.","You are not behind; you are on your own path.","Tidy a little, learn a little, rest a little.","Courage is trying again after a break.","Let today be a gentle yes.","Your future self is quietly thanking you.","Learning is a long, lovely walk.","Take the next small step.","You are more consistent than you feel.","Make room for joy; it fuels the work.","Focus for ten minutes, then decide what comes next.","Kindness to yourself is part of discipline.","Dream big, schedule small.","Every page you finish is a promise kept.","Be the student you would admire.","Trust the process, and trust yourself.","Look how far ordinary days have carried you.","You are building a life you will be glad to live.","Keep your curiosity.","Build your discipline.","Never be embarrassed to ask questions.","Make yourself proud.","Today is a good day to begin again."];
+function drawQ(){var i=Math.round(pd(TODAY)/864e5)%Q.length;$("#qt").textContent="Today from your Homie: “"+Q[i]+"”"}
+function dlFile(name,bl){cap("downloads").then(function(dl){if(dl)return dl.save({filename:name,data:bl});var l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download=name;l.click()}).catch(function(){})}
+function shrink(file,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)}
+function ping(t,k){if(ping.f[k])return;ping.f[k]=1;var b=$("#alertbar");b.textContent="Your Homie: "+t+" (tap to close)";b.hidden=false;try{if(window.Notification&&Notification.permission=="granted")new Notification("Your Homie",{body:t})}catch(e){}}ping.f={};
+function askNote(){try{Notification.requestPermission()}catch(e){}}
+function ics(items){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Your Homie//EN"],z=function(d,t){return d.replace(/-/g,"")+"T"+t.replace(":","")+"00"},q=function(s){return String(s).replace(/[\\;,]/g,function(c){return"\\"+c}).replace(/\n/g," ")};
+ items.forEach(function(i){L.push("BEGIN:VEVENT","UID:"+i.id+"@yourhomie","DTSTAMP:"+z(TODAY,"00:00"),"SUMMARY:"+q(i.t));if(i.all){L.push("DTSTART;VALUE=DATE:"+i.d.replace(/-/g,""))}else{L.push("DTSTART:"+z(i.d,i.s),"DTEND:"+z(i.d,i.e))}if(i.r)L.push("RRULE:"+i.r);L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+q(i.t),"TRIGGER:PT0M","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");return new Blob([L.join("\r\n")],{type:"text/calendar"})}
+function plus(t,m){var a=t.split(":"),n=+a[0]*60+ +a[1]+m;n=Math.min(n,1439);return p2(Math.floor(n/60))+":"+p2(n%60)}
+/* to-do */
+var CAT0=["Personal","Studying","Other"],ted=null;
+function cats(){return CAT0.concat(S.cats)}
+function tlab(t){return t.k=="all"?"All day":t.k=="start"?"from "+t.s:t.k=="range"?t.s+" to "+t.e:"Any time"}
+function drawTodo(){var ca=cats(),sel=$("#tc").value,fc=$("#tfc").value,opt=function(c){return"<option>"+esc(c)+"</option>"};
+ $("#tc").innerHTML=ca.map(opt).join("");if(ca.indexOf(sel)>=0)$("#tc").value=sel;
+ $("#tfc").innerHTML="<option value=''>All categories</option>"+ca.map(opt).join("");$("#tfc").value=fc;if(!$("#tdt").value)$("#tdt").value=TODAY;
+ var all=$("#tf").value=="all",L=S.todo.filter(function(t){return(all||t.d==TODAY)&&(!fc||t.c==fc)}).sort(function(a,b){var ka=a.d+(a.k=="all"?"00":a.k=="any"?"99":a.s),kb=b.d+(b.k=="all"?"00":b.k=="any"?"99":b.s);return ka<kb?-1:ka>kb?1:0});
+ $("#tl").innerHTML=L.length?"<ul class='tl'>"+L.map(function(t){return"<li class='"+(t.done?"on":"")+"'><span class='bx' data-tk='"+t.id+"'></span><span><b>"+esc(t.t)+"</b> <span class='tag'>"+esc(t.c)+"</span><br><small>"+fmt(t.d)+" · "+tlab(t)+"</small></span><span class='x' data-te='"+t.id+"'>edit</span><span class='x' data-tx='"+t.id+"'>− remove</span></li>"}).join("")+"</ul>":"<p class='dim'>No tasks here yet.</p>"}
+function kindUI(){var k=$("#tk").value;$("#ts").hidden=!(k=="start"||k=="range");$("#te").hidden=k!="range"}
+function glance(){var n=S.todo.filter(function(x){return x.d==TODAY&&!x.done}).length,m="";if(unl){var dz=0,tk=0;S.meds.forEach(function(d){if(medOn(d,TODAY))d.times.forEach(function(x){dz++;if(S.taken[TODAY+"|"+d.id+"|"+x])tk++})});if(dz)m=" · "+tk+" of "+dz+" medicine doses taken"}var e=$("#glance");if(e)e.innerHTML='<p class="dim" style="text-align:center">Today: '+n+' task'+(n==1?'':'s')+' left'+m+'</p>'}
+/* period */
+function prDays(p){var a=[],e=p.e||p.s;for(var d=p.s;d<=e&&a.length<15;d=ad(d,1))a.push(d);return a}
+function perStats(){var ps=S.per.slice().sort(function(a,b){return a.s<b.s?-1:1}),cy=[],i,av=function(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0};for(i=1;i<ps.length;i++)cy.push(df(ps[i-1].s,ps[i].s));
+ var ln=ps.map(function(p){return df(p.s,p.e||p.s)+1}),o={n:ps.length,cy:cy,avc:av(cy),avl:av(ln),min:cy.length?Math.min.apply(0,cy):0,max:cy.length?Math.max.apply(0,cy):0,fl:{spotting:0,light:0,medium:0,heavy:0},last:ps.length?ps[ps.length-1]:null};
+ ps.forEach(function(p){prDays(p).forEach(function(d){o.fl[(p.f&&p.f[d])||"medium"]++})});return o}
+var ped=null,pm=[new Date().getFullYear(),new Date().getMonth()];
+function estMaps(){var o=perStats(),M={ov:{},fe:{},pms:{}},st=S.per.map(function(p){return p.s}).sort(),i;if(o.cy.length&&o.last){var a=Math.round(o.avc);st.push(ad(o.last.s,a));st.push(ad(o.last.s,2*a))}
+ for(i=1;i<st.length;i++){var len=df(st[i-1],st[i]);if(len<21||len>45)continue;var ov=ad(st[i],-14),j;M.ov[ov]=1;for(j=-5;j<=1;j++)M.fe[ad(ov,j)]=1;for(j=1;j<=7;j++)M.pms[ad(st[i],-j)]=1}return M}
+function estLines(ns){var ov=ad(ns,-14),n=[],t="<li>Estimated ovulation around "+fmt(ov)+". Estimated fertile days: "+fmt(ad(ov,-5))+" to "+fmt(ad(ov,1))+". Estimated PMS days: "+fmt(ad(ns,-7))+" to "+fmt(ad(ns,-1))+".</li>";if(TODAY==ov)n.push("today is your estimated ovulation day");else if(TODAY>=ad(ov,-5)&&TODAY<=ad(ov,1))n.push("today falls in your estimated fertile window");if(TODAY>=ad(ns,-7)&&TODAY<ns)n.push("today falls in your estimated PMS days");return t+(n.length?"<li>Right now: "+n.join(" and ")+".</li>":"")+"<li class='dim'>These are estimates from your average cycle, with ovulation assumed about 14 days before the next period. They can shift from month to month and should not be used to avoid or plan pregnancy.</li>"}
+function drawPer(){var o=perStats(),h="";
+ if(!o.n)h="<p class='dim'>Log your first period below to see your analysis.</p>";else{
+  var cd=df(o.last.s,TODAY)+1;h='<div class="stats">'+stat(o.n,"Periods logged")+(o.cy.length?stat(Math.round(o.avc),"Avg cycle days"):"")+stat(Math.round(o.avl*10)/10,"Avg period days")+(cd>0?stat(cd,"Cycle day today"):"")+'</div><ul>';
+  if(o.cy.length){h+="<li>Your cycle lengths so far: "+o.cy.join(", ")+" days. Shortest "+o.min+", longest "+o.max+".</li><li>Your cycle varies by "+(o.max-o.min)+" day"+(o.max-o.min==1?"":"s")+(o.max-o.min<=7?", which is within a regular range.":", which is a little variable.")+"</li>";var ns=ad(o.last.s,Math.round(o.avc)),dd=df(TODAY,ns);h+="<li>Next period expected around "+fmt(ns)+(dd>=0?" ("+dd+" day"+(dd==1?"":"s")+" away).":" (about "+(-dd)+" day"+(dd==-1?"":"s")+" ago, so it may be later than your average).")+"</li>"+estLines(ns)}else h+="<li>Log at least two periods to see your cycle length.</li>";
+  var t=o.fl.spotting+o.fl.light+o.fl.medium+o.fl.heavy;h+="<li>Average period lasts "+(Math.round(o.avl*10)/10)+" days. Flow days logged: "+t+".</li></ul><div class='bars'>"+["spotting","light","medium","heavy"].map(function(f){return"<div><i>"+f+"</i><u><s style='width:"+pc(o.fl[f],t)+"%'></s></u>"+o.fl[f]+"</div>"}).join("")+"</div>"}
+ $("#pan").innerHTML=h;
+ var y=pm[0],m=pm[1],f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),fl={},pr={},t2="<tr>"+DN.map(function(d){return"<th>"+d+"</th>"}).join("")+"</tr><tr>",c=0,i;
+ S.per.forEach(function(p){prDays(p).forEach(function(d){fl[d]=(p.f&&p.f[d])||"medium"})});
+ var M=estMaps();if(o.last&&o.cy.length){var s0=ad(o.last.s,Math.round(o.avc));for(i=0;i<(Math.round(o.avl)||5);i++)pr[ad(s0,i)]=1}
+ for(i=0;i<f;i++){t2+="<td class='pre'></td>";c++}
+ for(var d=1;d<=n;d++){var s=y+"-"+p2(m+1)+"-"+p2(d),cl=(fl[s]?"pf-"+fl[s]:"")+(pr[s]?" pred":"")+(M.ov[s]?" ov":"")+(M.fe[s]?" fe":"")+(M.pms[s]?" pms":"")+(s==TODAY?" today":"");t2+="<td class='"+cl+"'>"+d+"</td>";c++;if(c%7==0&&d<n)t2+="</tr><tr>"}
+ while(c%7){t2+="<td class='pre'></td>";c++}
+ $("#pcal").innerHTML="<h4 style='text-align:center;margin:6px'>"+MN[m]+" "+y+"</h4><table class='cal'>"+t2+"</tr></table><p class='dim'>Darker pink means heavier flow. Pink outline: expected next period. Filled dot: estimated ovulation. Underlined days: estimated fertile window. Striped days: estimated PMS days. All of these are estimates from your average cycle.</p>";
+ $("#plist").innerHTML=S.per.slice().sort(function(a,b){return a.s<b.s?1:-1}).map(function(p){return"<div class='card'><b>"+fmt(p.s)+(p.e?" to "+fmt(p.e):"")+"</b> <button class='btn' data-pe='"+p.id+"'>Edit dates</button> <button class='btn' data-px='"+p.id+"'>Delete</button>"+(p.n?"<br><i>"+esc(p.n)+"</i>":"")+"<br>"+prDays(p).map(function(d){var v=(p.f&&p.f[d])||"medium";return"<span class='pd'>"+pd(d).getDate()+" <select data-pf='"+p.id+"|"+d+"'>"+["spotting","light","medium","heavy"].map(function(x){return"<option"+(x==v?" selected":"")+">"+x+"</option>"}).join("")+"</select></span>"}).join("")+"</div>"}).join("")||"<p class='dim'>No periods logged yet.</p>"}
+/* journal */
+var jed=null;
+function fold(){return["General"].concat(S.jf)}
+function drawJ(){var fo=fold(),opt=function(c){return"<option>"+esc(c)+"</option>"},a=$("#jf").value,b=$("#jff").value;
+ $("#jf").innerHTML=fo.map(opt).join("");if(fo.indexOf(a)>=0)$("#jf").value=a;
+ $("#jff").innerHTML="<option value=''>All folders</option>"+fo.map(opt).join("");$("#jff").value=b;if(!$("#jd").value)$("#jd").value=TODAY;
+ var sd=$("#jsd").value,L=S.jn.filter(function(e){return(!b||e.f==b)&&(!sd||e.d==sd)}).sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0}),h="",mk="";
+ L.forEach(function(e){var k=e.d.slice(0,7);if(k!=mk){mk=k;h+="<h3>"+MN[+k.slice(5)-1]+" "+k.slice(0,4)+"</h3>"}h+="<details class='en'><summary>"+fmt(e.d)+" · "+esc(e.t||"Untitled")+" <span class='tag'>"+esc(e.f)+"</span>"+(e.m?" <span class='tag'>"+esc(e.m)+"</span>":"")+"</summary><div class='tx'>"+esc(e.x)+"</div><span class='x' data-je='"+e.id+"'>edit</span><span class='x' data-jx='"+e.id+"'>delete</span></details>"});
+ $("#jl").innerHTML=h||"<p class='dim'>No entries here yet.</p>"}
+/* medicine */
+function medOn(m,d){return d>=m.s&&(!m.e||d<=m.e)}
+function parseT(v){return v.split(/[ ,;]+/).map(function(x){var a=x.match(/^(\d{1,2}):(\d{2})$/);return a&&+a[1]<24&&+a[2]<60?p2(+a[1])+":"+a[2]:null}).filter(Boolean)}
+function medCard(m){return"<div class='card'><b>"+esc(m.n)+"</b> · "+esc(m.dose)+"<br>Times: "+m.times.join(", ")+"<br><small>"+fmt(m.s)+(m.e?" to "+fmt(m.e):" onwards")+"</small>"+(m.x?"<br><i>"+esc(m.x)+"</i>":"")+(m.rx?"<br><img src='"+m.rx+"' style='max-width:200px;border-radius:6px;margin-top:6px'>":"")}
+function drawMeds(){var td=S.meds.filter(function(m){return medOn(m,TODAY)}),h="";
+ td.forEach(function(m){m.times.forEach(function(t){var k=TODAY+"|"+m.id+"|"+t;h+="<li class='"+(S.taken[k]?"on":"")+"'><span class='bx' data-dose='"+k+"'></span><span><b>"+t+"</b> · "+esc(m.n)+", "+esc(m.dose)+"</span></li>"})});
+ $("#mtd").innerHTML=h?"<ul class='tl'>"+h+"</ul>":"<p class='dim'>No doses due today.</p>";
+ $("#mlist").innerHTML=S.meds.map(function(m){return medCard(m)+" <span class='x' data-mx='"+m.id+"'>delete</span></div>"}).join("")||"<p class='dim'>No medicines added yet.</p>";
+ var sd=$("#msd").value;if(sd){var a=S.meds.filter(function(m){return medOn(m,sd)});$("#mres").innerHTML=a.length?"<p><b>"+fmt(sd)+"</b></p>"+a.map(function(m){var d=m.times.map(function(t){var tk=S.taken[sd+"|"+m.id+"|"+t];return t+(tk?" taken":sd<TODAY?" missed":" not yet")}).join(", ");return medCard(m)+"<br><b>Doses:</b> "+d+"</div>"}).join(""):"<p class='dim'>No medicines recorded for "+fmt(sd)+".</p>"}else $("#mres").innerHTML="";
+ var tot=0,tk=0,rows="";S.meds.forEach(function(m){var sc=0,ta=0,e=m.e&&m.e<TODAY?m.e:TODAY;for(var d=m.s;d<=e;d=ad(d,1))m.times.forEach(function(t){if(d==TODAY&&t>p2(new Date().getHours())+":"+p2(new Date().getMinutes()))return;sc++;if(S.taken[d+"|"+m.id+"|"+t])ta++});tot+=sc;tk+=ta;rows+="<div><i>"+esc(m.n)+"</i><u><s style='width:"+pc(ta,sc)+"%'></s></u>"+ta+" / "+sc+"</div>"});
+ $("#man").innerHTML=tot?"<div class='stats'>"+stat(pc(tk,tot)+"%","On track")+stat(tk,"Doses taken")+stat(tot-tk,"Doses missed")+"</div><div class='bars'>"+rows+"</div><p class='dim'>Doses are counted from each medicine’s start date up to now.</p>":"<p class='dim'>Add a medicine to see your analysis.</p>"}
+/* vision */
+function drawVb(){$("#vb").innerHTML=S.vb.map(function(v,i){return"<div class='vc "+(v.k=="img"?"":"t ")+(v.c||"")+"'>"+(v.k=="img"?"<img src='"+v.src+"'>"+(v.cap?"<div class='cp'>"+esc(v.cap)+"</div>":""):"<div class='cp'>"+esc(v.t)+"</div>")+"<div class='ct'><span class='x' data-vm='"+i+"|-1'>earlier</span><span class='x' data-vm='"+i+"|1'>later</span><span class='x' data-vd='"+i+"'>remove</span></div></div>"}).join("")||"<p class='dim'>Add photos and words that describe the life you are growing into.</p>"}
+/* pomodoro and study */
+var T={mode:"pomo",ph:"focus",run:false,end:0,rem:25*60000,el:0,st:0,round:1,ctx:null},prg=7,PAL=["#D8A3A6","#A8948B","#E6B8B7","#3B2822","#C98B90","#CBB8AE","#F0CFCF"];
+function pset(){return{f:Math.max(1,+$("#pf").value||25),b:Math.max(1,+$("#pb").value||5),l:Math.max(1,+$("#pl").value||15)}}
+function phLen(){var s=pset();return(T.ph=="focus"?s.f:T.ph=="break"?s.b:s.l)*60000}
+function hm(m){return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+" min"}
+function clk(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+p2(m):p2(m))+":"+p2(s%60)}
+function beep(){try{var c=T.ctx||new (window.AudioContext||window.webkitAudioContext)();T.ctx=c;var o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5)}catch(e){}}
+function drawClock(){var st=T.mode=="stop",ms=st?T.el:T.rem,txt=st?clk(T.el).replace(/^00:/,"0:"):clk(T.rem);if(st)txt=clk(T.el);$("#pclock").textContent=txt;
+ $("#pstate").textContent=st?"STUDYING":(T.ph=="focus"?"FOCUS · ROUND "+T.round:T.ph=="break"?"SHORT BREAK":"LONG BREAK");
+ var pr=st?((T.el/60000)%60)/60:1-T.rem/phLen();$("#pring").setAttribute("stroke-dashoffset",String(553*(1-Math.min(1,Math.max(0,pr)))));document.title=T.run?txt+" · Your Homie":"Your Homie"}
+function addSess(min,src,sub,d){S.study.push({id:uid(),d:d||TODAY,sub:sub||$("#psub").value||"General",min:min,src:src});save();drawStudy()}
+function endPh(){T.run=false;var s=pset();if(T.ph=="focus"){addSess(s.f,"pomodoro");T.ph=T.round%4==0?"long":"break";ping("Focus session done and saved. Take a break.","pm"+Date.now())}else{if(T.ph=="long")T.round=1;else T.round++;T.ph="focus";ping("Break over. Ready for the next focus session?","pm"+Date.now())}beep();T.rem=phLen();$("#pmsg").textContent="Press Start when you are ready."}
+function tickT(){if(!T.run)return;var n=Date.now();if(T.mode=="stop")T.el=n-T.st;else{T.rem=T.end-n;if(T.rem<=0)endPh()}drawClock()}
+function resetT(){T.run=false;T.ph="focus";T.round=1;T.el=0;T.rem=phLen();drawClock()}
+function sMap(){var m={};S.study.forEach(function(s){m[s.d]=(m[s.d]||0)+s.min});return m}
+function drawStudy(){var m=sMap(),ds=Object.keys(m).filter(function(d){return m[d]>=10}).sort(),i,run=0,best=0,pv=null,wk=0,mo=0,N=prg;
+ ds.forEach(function(d){run=pv&&df(pv,d)==1?run+1:1;if(run>best)best=run;pv=d});for(i=0;i<7;i++)wk+=m[ad(TODAY,-i)]||0;Object.keys(m).forEach(function(d){if(d.slice(0,7)==TODAY.slice(0,7))mo+=m[d]});
+ $("#sstat").innerHTML='<div class="stats">'+stat(hm(m[TODAY]||0),"Today")+stat(hm(wk),"Last 7 days")+stat(hm(mo),"This month")+stat(ds.length,"Days studied")+stat(best,"Longest run")+'</div><p class="dim">A day counts as a study day from 10 minutes.</p>';
+ var days=[],vals=[],mx=60,tot=0,sub={};for(i=N-1;i>=0;i--){var d=ad(TODAY,-i);days.push(d);vals.push(m[d]||0)}vals.forEach(function(v){tot+=v;if(v>mx)mx=v});mx=Math.ceil(mx/30)*30;
+ S.study.forEach(function(s){if(s.d>=days[0]&&s.d<=TODAY)sub[s.sub]=(sub[s.sub]||0)+s.min});
+ var W=640,H=240,L=40,B=34,Tp=22,bw=(W-L-10)/N,svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:'+(N>7?560:320)+'px"><g style="fill:var(--taupe)" font-size="11" font-family="Jost,Poppins,sans-serif">';
+ [0,.5,1].forEach(function(f){var y=H-B-(H-B-Tp)*f;svg+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(mx*f)+'</text>'});
+ vals.forEach(function(v,k){var h=(H-B-Tp)*v/mx,x=L+k*bw+bw*.19,w=bw*.62,y=H-B-h,dd=pd(days[k]);if(v>0)svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(7,w/2)+'" style="fill:'+(days[k]==TODAY?"var(--taupe)":"var(--rose)")+'"/>';
+  if(v>0&&N<=7)svg+='<text x="'+(x+w/2)+'" y="'+(y-5)+'" text-anchor="middle" style="fill:var(--ink)">'+v+'</text>';
+  if(N<=7)svg+='<text x="'+(x+w/2)+'" y="'+(H-14)+'" text-anchor="middle">'+DN[dd.getDay()]+'</text><text x="'+(x+w/2)+'" y="'+(H-3)+'" text-anchor="middle">'+dd.getDate()+'</text>';else if(k%5==4||k==0)svg+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle">'+dd.getDate()+'</text>'});
+ $("#schart").innerHTML='<p class="dim" style="margin-bottom:0">Minutes studied per day</p>'+svg+'</g></svg>';
+ var ks=Object.keys(sub).sort(function(a,b){return sub[b]-sub[a]}),C=377,off=0,dn='';
+ if(tot){dn='<div class="row" style="justify-content:center;gap:18px"><svg viewBox="0 0 180 180" width="190" height="190"><g transform="rotate(-90 90 90)">';ks.forEach(function(k,j){var l=C*sub[k]/tot;dn+='<circle cx="90" cy="90" r="60" fill="none" stroke="'+PAL[j%PAL.length]+'" stroke-width="26" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-off)+'"/>';off+=l});
+  dn+='</g><text x="90" y="88" text-anchor="middle" font-size="22" style="fill:var(--ink);font-family:Cardo,serif;font-weight:700">'+hm(tot)+'</text><text x="90" y="106" text-anchor="middle" font-size="9" letter-spacing="1.5" style="fill:var(--taupe)">STUDIED</text></svg><div>'+ks.map(function(k,j){return'<div style="margin:4px 0"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+PAL[j%PAL.length]+';margin-right:8px"></span>'+esc(k)+' · '+hm(sub[k])+' ('+pc(sub[k],tot)+'%)</div>'}).join("")+'</div></div>'}
+ $("#sdonut").innerHTML=dn;
+ var L2=[],sd=vals.filter(function(v){return v>=10}).length,bi=vals.indexOf(Math.max.apply(0,vals));
+ if(!tot)L2.push("Start a Pomodoro or log your study time to see your analysis here.");else{L2.push("You studied "+hm(tot)+" over "+sd+" day"+(sd==1?"":"s")+" in the last "+N+" days, about "+hm(Math.round(tot/Math.max(1,sd)))+" on each study day.");L2.push("Your strongest day was "+fmt(days[bi])+" with "+hm(vals[bi])+".");L2.push("Most of your time went to "+ks[0]+" ("+pc(sub[ks[0]],tot)+"%)."+(ks.length>1?" Least time: "+ks[ks.length-1]+".":""));L2.push(sd>=Math.ceil(N*.6)?"Lovely consistency. Keep the same gentle pace.":"Small, regular sessions beat long rare ones. Even ten minutes counts.")}
+ $("#ssum").innerHTML=L2.map(function(l){return"<li>"+esc(l)+"</li>"}).join("");
+ $("#slist").innerHTML=S.study.slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0}).slice(0,40).map(function(x){return"<div class='card' style='padding:6px 14px;margin:6px 0'>"+fmt(x.d)+" · <b>"+esc(x.sub)+"</b> · "+x.min+" min <span class='tag'>"+x.src+"</span> <span class='x' data-ss='"+x.id+"'>− remove</span></div>"}).join("")||"<p class='dim'>No sessions yet.</p>"}
+function drawPomo(){var su=subjects(),a=$("#psub").value,b=$("#lsub").value,o=su.map(function(s){return"<option>"+esc(s)+"</option>"}).join("");$("#psub").innerHTML=o;$("#lsub").innerHTML=o;if(su.indexOf(a)>=0)$("#psub").value=a;if(su.indexOf(b)>=0)$("#lsub").value=b;if(!$("#ldt").value)$("#ldt").value=TODAY;drawClock();drawStudy()}
+document.addEventListener("click",function(e){var t=e.target,g=function(n){return t.getAttribute&&t.getAttribute(n)};if(!t.closest)return;
+ if(g("data-pmode")){T.mode=g("data-pmode");$$("[data-pmode]").forEach(function(b){b.classList.toggle("on",b===t)});$("#pset").hidden=T.mode=="stop";resetT();return}
+ if(t.id=="pstart"){if(T.run)return;try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(x){}var n=Date.now();if(T.mode=="stop")T.st=n-T.el;else T.end=n+T.rem;T.run=true;$("#pmsg").textContent=T.mode=="stop"?"Studying... press Finish and save when you are done.":"Stay with one thing until the timer ends.";return}
+ if(t.id=="ppause"){tickT();T.run=false;drawClock();return}
+ if(t.id=="preset"){resetT();return}
+ if(t.id=="pfin"){tickT();var mn=T.mode=="stop"?T.el/60000:(T.ph=="focus"?(phLen()-T.rem)/60000:0);if(mn>=1){addSess(Math.round(mn),T.mode=="stop"?"stopwatch":"pomodoro");$("#pmsg").textContent="Saved "+Math.round(mn)+" minutes. Well done.";resetT()}else{$("#pmsg").textContent="Under a minute so far, so nothing was saved.";resetT()}return}
+ if(t.id=="apsub"){var s=$("#nps").value.trim();if(s&&subjects().indexOf(s)<0){S.subs.push(s);$("#nps").value="";save();drawPomo();drawDay()}return}
+ if(t.id=="plog"){var m=Math.round(+$("#lmin").value);if(!(m>=1&&m<=1440))return;addSess(m,"manual",$("#lsub").value,$("#ldt").value||TODAY);$("#lmin").value="";return}
+ if(g("data-prange")){prg=+g("data-prange");$$("[data-prange]").forEach(function(b){b.classList.toggle("on",b===t)});drawStudy();return}
+ if(g("data-ss")){S.study=S.study.filter(function(i){return i.id!=g("data-ss")});save();drawStudy();return}
+});
+document.addEventListener("change",function(e){var i=e.target.id;if((i=="pf"||i=="pb"||i=="pl")&&!T.run&&T.mode=="pomo"){T.rem=phLen();drawClock()}});
+setInterval(tickT,250);
+
+function drawNew(){drawQ();drawPomo();setLock();drawTodo();drawPer();drawJ();drawMeds();drawVb();glance();kindUI();var u=$("#usage");if(u)u.textContent="Saved data: about "+Math.round(JSON.stringify(S).length/1024)+" KB of roughly 5000 KB available. Photos use the most space."}
+var drawStreaksBase=drawStreaks;drawStreaks=function(){drawStreaksBase();glance()};
+/* events */
+document.addEventListener("click",function(e){var t=e.target,g=function(n){return t.getAttribute&&t.getAttribute(n)},v=function(s){var el=$(s),r=el.value.trim();return r},c=function(s){$(s).value=""},k,x,a;if(!t.closest)return;
+ if($("#alertbar")&&t.id=="alertbar"){t.hidden=true;return}
+ if(g("data-done")){x=dayW(g("data-done"));x.done=!isFull(g("data-done"));save();drawDay();refresh();return}
+ if(t.classList.contains("unl")){a=t.closest(".lockcard");if(hsh($(".pin",a).value)==PINH){unl=true;try{sessionStorage.setItem("jp.u","1")}catch(z){}setLock();drawNew()}else $(".perr",a).textContent="That PIN is not right. Try again.";return}
+ if(t.classList.contains("lk")){unl=false;try{sessionStorage.removeItem("jp.u")}catch(z){}setLock();$$(".pin").forEach(function(p){p.value=""});return}
+ if(g("data-tk")){x=S.todo.filter(function(i){return i.id==g("data-tk")})[0];x.done=!x.done;save();drawTodo();glance();return}
+ if(g("data-tx")){S.todo=S.todo.filter(function(i){return i.id!=g("data-tx")});save();drawTodo();glance();return}
+ if(g("data-te")){x=S.todo.filter(function(i){return i.id==g("data-te")})[0];ted=x.id;$("#tt").value=x.t;$("#tc").value=x.c;$("#tdt").value=x.d;$("#tk").value=x.k;$("#ts").value=x.s||"";$("#te").value=x.e||"";kindUI();$("#tadd").textContent="Save changes";$("#tcancel").hidden=false;$("#tt").focus();return}
+ if(t.id=="tcancel"){ted=null;c("#tt");$("#tadd").textContent="+ Add task";t.hidden=true;return}
+ if(t.id=="tadd"){var tt=v("#tt");if(!tt)return;var k2=$("#tk").value,s=$("#ts").value,en=$("#te").value;if((k2=="start"||k2=="range")&&!s){$("#tt").placeholder="Please pick a start time";return}if(k2=="range"&&(!en||en<=s)){$("#tt").placeholder="Pick an end time after the start";return}
+  var o={id:ted||uid(),t:tt,c:$("#tc").value,d:$("#tdt").value||TODAY,k:k2,s:k2=="any"||k2=="all"?"":s,e:k2=="range"?en:"",done:false};if(ted){S.todo=S.todo.map(function(i){return i.id==ted?(o.done=i.done,o):i})}else S.todo.push(o);ted=null;c("#tt");$("#tadd").textContent="+ Add task";$("#tcancel").hidden=true;save();drawTodo();glance();return}
+ if(t.id=="tac"){var nc=v("#tnc");if(nc&&cats().indexOf(nc)<0){S.cats.push(nc);c("#tnc");save();drawTodo()}return}
+ if(t.id=="tics"){var it=[];S.todo.forEach(function(i){if(i.done||i.d<TODAY)return;if(i.k=="all")it.push({id:i.id,t:i.t,d:i.d,all:1});else if(i.k=="start")it.push({id:i.id,t:i.t,d:i.d,s:i.s,e:plus(i.s,30)});else if(i.k=="range")it.push({id:i.id,t:i.t,d:i.d,s:i.s,e:i.e})});dlFile("your-homie-tasks.ics",ics(it));return}
+ if(t.id=="talert"||t.id=="malert"){askNote();return}
+ if(t.id=="padd"){var ps=$("#ps").value,pe=$("#pe").value;if(!ps||(pe&&pe<ps))return;if(ped){S.per=S.per.map(function(i){return i.id==ped?{id:i.id,s:ps,e:pe,n:v("#pn"),f:i.f||{}}:i});ped=null;$("#padd").textContent="+ Log period"}else S.per.push({id:uid(),s:ps,e:pe,n:v("#pn"),f:{}});c("#ps");c("#pe");c("#pn");save();drawPer();return}
+ if(g("data-px")){S.per=S.per.filter(function(i){return i.id!=g("data-px")});save();drawPer();return}
+ if(g("data-pm")){pm[1]+=+g("data-pm");if(pm[1]>11){pm[1]=0;pm[0]++}if(pm[1]<0){pm[1]=11;pm[0]--}drawPer();return}
+ if(t.id=="jaf"){var nf=v("#jnf");if(nf&&fold().indexOf(nf)<0){S.jf.push(nf);c("#jnf");save();drawJ()}return}
+ if(t.id=="jcancel"){jed=null;c("#jt");c("#jx");$("#jsave").textContent="Save entry";t.hidden=true;return}
+ if(t.id=="jsave"){var jx=$("#jx").value;if(!jx.trim())return;var je={id:jed||uid(),d:$("#jd").value||TODAY,f:$("#jf").value,m:$("#jm").value,t:v("#jt"),x:jx};if(jed)S.jn=S.jn.map(function(i){return i.id==jed?je:i});else S.jn.push(je);jed=null;c("#jt");c("#jx");$("#jm").value="";$("#jsave").textContent="Save entry";$("#jcancel").hidden=true;save();drawJ();return}
+ if(g("data-jx")){S.jn=S.jn.filter(function(i){return i.id!=g("data-jx")});save();drawJ();return}
+ if(g("data-je")){x=S.jn.filter(function(i){return i.id==g("data-je")})[0];jed=x.id;$("#jd").value=x.d;$("#jf").value=x.f;$("#jm").value=x.m||"";$("#jt").value=x.t||"";$("#jx").value=x.x;$("#jsave").textContent="Save changes";$("#jcancel").hidden=false;$("#jx").scrollIntoView();return}
+ if(t.id=="madd"){var mn=v("#mn"),tm2=parseT($("#mt").value);if(!mn||!tm2.length||!$("#ms").value){$("#mn").placeholder="Name, times like 08:00 and a start date are needed";return}
+  var add=function(rx){S.meds.push({id:uid(),n:mn,dose:v("#md"),times:tm2,s:$("#ms").value,e:$("#me").value,x:v("#mx"),rx:rx||""});["#mn","#md","#mt","#ms","#me","#mx","#mp"].forEach(c);save();drawMeds();glance()},f=$("#mp").files[0];if(f)shrink(f,900,add);else add();return}
+ if(g("data-dose")){k=g("data-dose");if(S.taken[k])delete S.taken[k];else S.taken[k]=1;save();drawMeds();glance();return}
+ if(g("data-mx")){S.meds=S.meds.filter(function(i){return i.id!=g("data-mx")});save();drawMeds();return}
+ if(t.id=="mics"){var im=[];S.meds.forEach(function(m){if(m.e&&m.e<TODAY)return;m.times.forEach(function(tm3){im.push({id:m.id+tm3.replace(":",""),t:"Take "+m.n+" ("+m.dose+")",d:m.s<TODAY?TODAY:m.s,s:tm3,e:plus(tm3,10),r:m.e?"FREQ=DAILY;UNTIL="+m.e.replace(/-/g,"")+"T235959":"FREQ=DAILY;COUNT=180"})})});dlFile("your-homie-medicine.ics",ics(im));return}
+ if(t.id=="vadd"){var vt=v("#vt");if(!vt)return;S.vb.push({k:"txt",t:vt,c:$("#vc").value});c("#vt");save();drawVb();return}
+ if(g("data-vm")){var p=g("data-vm").split("|"),i=+p[0],j=i+ +p[1];if(j>=0&&j<S.vb.length){var tmp=S.vb[i];S.vb[i]=S.vb[j];S.vb[j]=tmp;save();drawVb()}return}
+ if(g("data-vd")){S.vb.splice(+g("data-vd"),1);save();drawVb();return}
+});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.id=="tk")kindUI();if(t.id=="tf"||t.id=="tfc")drawTodo();if(t.id=="jsd"||t.id=="jff")drawJ();if(t.id=="msd")drawMeds();
+ if(t.getAttribute&&t.getAttribute("data-pf")){var a=t.getAttribute("data-pf").split("|"),p=S.per.filter(function(i){return i.id==a[0]})[0];p.f=p.f||{};p.f[a[1]]=t.value;save();drawPer()}
+ if(t.id=="vp"&&t.files[0]){var cap0=$("#vt").value.trim(),c0=$("#vc").value;shrink(t.files[0],800,function(src){S.vb.push({k:"img",src:src,cap:cap0,c:c0});$("#vt").value="";t.value="";save();drawVb()})}
+});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("pin")){var b=$(".unl",e.target.closest(".lockcard"));b.click()}});
+document.addEventListener("click",function(e){var t=e.target,g=function(n){return t.getAttribute&&t.getAttribute(n)},k;if(!t.closest)return;
+ if(g("data-xo")){S.rm[g("data-xo")]=1;save();edAll();return}
+ if(g("data-xr")){for(k in S.rm)if(k.indexOf(g("data-xr")+"|")==0)delete S.rm[k];save();edAll();return}
+ if(g("data-pe")){var p=S.per.filter(function(i){return i.id==g("data-pe")})[0];ped=p.id;$("#ps").value=p.s;$("#pe").value=p.e||"";$("#pn").value=p.n||"";$("#padd").textContent="Save changes";$("#ps").scrollIntoView();return}
+ if(g("data-dd")){delete S.days[g("data-dd")];save(true);if(cur==g("data-dd"))drawDay();refresh();var r=$("#hres");if(r)r.innerHTML="<p class='dim'>Record deleted.</p>";return}
+ if(t.id=="jrf"){var f=$("#jff").value;if(f&&S.jf.indexOf(f)>=0){S.jf.splice(S.jf.indexOf(f),1);S.jn.forEach(function(i){if(i.f==f)i.f="General"});$("#jff").value="";save();drawJ()}return}
+ if(t.id=="trc"){var c=$("#tfc").value;if(c&&S.cats.indexOf(c)>=0){S.cats.splice(S.cats.indexOf(c),1);S.todo.forEach(function(i){if(i.c==c)i.c="Other"});$("#tfc").value="";save();drawTodo()}return}
+});
+setInterval(function(){var n=new Date(),d=iso(n),hm=p2(n.getHours())+":"+p2(n.getMinutes());S.todo.forEach(function(t){if(!t.done&&t.d==d&&(t.k=="start"||t.k=="range")&&t.s==hm)ping("Task: "+t.t,d+t.id)});S.meds.forEach(function(m){if(medOn(m,d))m.times.forEach(function(x){if(x==hm&&!S.taken[d+"|"+m.id+"|"+x])ping("Time for "+m.n+" ("+m.dose+")",d+m.id+x)})})},20000);
+
+$("#rm").value=TODAY.slice(0,7);
+drawAll();
+if(window.IntersectionObserver)new IntersectionObserver(function(en){if(en[0].isIntersecting&&$("#aiout")&&$("#aiout").hidden){drawRep();drawStreaks()}}).observe($("#reports"));
+})();
+</script>
+</body></html>
